@@ -1,0 +1,133 @@
+<!doctype html>
+<!--
+  "How it works" guide, opened from the dashboard's header. Plain HTML, readable from the repo too.
+  Update it with every change to how the project behaves.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#f4ecdc">
+  <title>How it works · Trader Joe's Explorer</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/store.css">
+  <link rel="stylesheet" href="css/phone.css">
+  <script src="js/errors.js"></script>
+</head>
+<body>
+<header class="topbar guide-top">
+  <div><h1>How it works</h1>
+    <p class="muted small">A quick guide to Trader Joe's Explorer.</p></div>
+  <p><a href="">Back to the explorer</a></p>
+</header>
+<main class="guide-page">
+
+
+
+
+
+<section class="card guide">
+  <h2>1. What's on each page</h2>
+  <p><strong>The look</strong> is one light design, like a neighborhood grocer's flyer: cream paper, dark ink, a store red for actions and the current tab, and serif headings (URW Bookman, which comes with Linux Mint; other computers fall back to Bookman Old Style or Georgia). It ignores the computer's dark mode on purpose. Colors and fonts are in <code>api/static/css/theme.css</code> and the styling in <code>css/store.css</code>. The chart colors were checked as a set for color-blind readers; mustard is pale against the paper, so charts that use it keep their value labels. The footer says the dashboard is unofficial and not affiliated with Trader Joe's; the mark in the corner is its own (a paper grocery bag), not the store's logo.</p>
+  <h3>Browse (the home page)</h3>
+  <ul>
+    <li><strong>Insights</strong> at the top: four findings about the catalog, written by the local AI model (section 5).</li>
+    <li>Every product as a card: photo, aisle, name, price and size, and badges for new products, popularity rank <span class="calc-tag">CALC</span> and dietary labels (Kosher, Vegan...). Click a card for its page.</li>
+    <li><strong>Search</strong> is forgiving (<code>js/core/search.js</code>): every word you type must match a word of the product's name, aisle, section or tags, but it can be a plural ("cookie" finds COOKIES), the start of a word ("pump"; the word you're still typing counts from its first letter, in the product's name, so results don't drop out mid-word: "flan m" keeps HOL FLAN MAPLE), a typo ("pumkin", "gnocci"; one wrong letter in words of 4+ letters, two in 8+), two words run together ("joejoes"), the end of a compound word ("berry" finds STRAWBERRY, "cake" finds CHEESECAKE, after the plain matches; never an "un-" word, so "sweet" doesn't find UNSWEETENED, nor a word that only happens to end that way, like VEGETABLE for "table"), or the long form of the website's abbreviations either way ("chocolate" finds CHOC, "holiday" finds HOL, "ckn" finds CHICKEN; about 50, taken from the catalog's own names). "Frozen" means the From The Freezer aisle. <strong>Typos are forgiven only for words that are in no product</strong>: a real word like "bread" is taken as meant, so "maple bread" doesn't also bring in maple breakfast sausage ("bread" is one letter from "break"), "butter" doesn't find BATTER, nor "coffee" TOFFEE. While you search, products come <strong>best match first</strong> (the Sort menu switches to Best match; choose another order if you like), and a note says when only close matches were found. SKUs work too. The same search is in Table &amp; charts → All products. <code>python3 tests/search_test.py --show</code> runs a set of example searches against the real catalog. <strong>Sections and aisles</strong> come from the website's category path (Food › Snacks &amp; Sweets › ...): choose a section to see its aisles. <strong>Tags</strong> (New, dietary labels, and the site's "fun tags" such as Date Night or Midday Snacks) can be combined: a product must have all chosen tags. The numbers on chips count products matching everything else chosen.</li>
+    <li>Browse shows the current catalog (the newest full snapshot); products seen only in older snapshots are in Table &amp; charts → All products.</li>
+    <li>With nothing chosen, shelves sit above the grid: <strong>Going fast</strong> (the site's own going-fast list, in its order, once captured), <strong>Most popular</strong>, <strong>Just arrived</strong> (newest first-published date) and <strong>New and catching on</strong> (marked new, most popular first). <strong>Surprise me</strong> opens a random product from what's shown.</li>
+    <li>The grid adds 48 cards at a time as you scroll. Coming back from a product returns you to the same place.</li>
+    <li><strong>Photos</strong>: the website's own product photos (its 640-pixel size), loaded by your browser from traderjoes.com, and only for cards on screen. Switch <strong>Photos</strong> off and nothing is loaded from the website; each card shows an icon for its aisle instead, as it does while a photo loads or when one can't load. The page may load images from traderjoes.com and nowhere else (its content security policy).</li>
+  </ul>
+  <h3>A product's page</h3>
+  <ul>
+    <li>Photo, category path (the section and aisle are links back to Browse), price and size, tags (click one to browse everything with it), the product's story, and a link to its page on traderjoes.com.</li>
+    <li>A nutrition label drawn from the website's nutrition panels, ingredients, allergens and "how to use it", when the snapshot has them. The story is the website's HTML, shown as plain text (never inserted as HTML).</li>
+    <li><strong>Over time</strong> <span class="calc-tag">CALC</span>: the product's popularity rank and price in each weekly summary, once there are two. A <strong>Going fast #n</strong> badge shows its place on the site's going-fast list.</li>
+    <li>Details (size, origin, dates, store), <strong>Goes with this</strong> (products the website links to it, when they're loaded) and <strong>Popular in</strong> its aisle.</li>
+    <li>By choice, at the bottom: <strong>All data the website returned</strong>, every field exactly as returned, and <strong>Not captured yet</strong>, the product fields the website has that no snapshot asked for.</li>
+  </ul>
+  <h3>New Item Shelf</h3>
+  <ul>
+    <li>The newest products the website marks as New (<code>new_product = 1</code>), newest first, from the newest full snapshot (<code>src/shelf.py</code>), split by where they're kept:
+      <ul>
+        <li><strong>The New Item Shelf</strong>: the <strong>12 newest shelf-stable</strong> products, as numbered cards, then <strong>13 to 16</strong> (also shelf stable), because new products often sell out in their first days.</li>
+        <li>Beside it, <strong>Freezer</strong> and <strong>Refrigerated</strong>: the 6 newest of each. When fewer are marked New, the list says so.</li>
+      </ul></li>
+    <li><strong>Where a product is kept</strong> isn't in the website's data, so it's worked out (<code>src/temperature.py</code>), in order: your correction; the name's own prefix, <code>R-</code> refrigerated or <code>A-</code> ambient (produce uses these: "R-SALAD BABY SPINACH", "HOL A-PUMPKIN BIN ORANGE"); then the aisle. From The Freezer is frozen. Dairy &amp; Eggs, Cheese, Fresh Prepared Foods, Meat, Seafood &amp; Plant-based, Non-Dairy Bev, Fresh Fruits &amp; Veggies, fresh dips and hummus (Dips › Dip/Spread) and Juices &amp; More are refrigerated, except sparkling drinks and juice boxes. Every other aisle is shelf stable. A product with no aisle is "couldn't tell" and listed separately, never guessed.</li>
+    <li><strong>Belongs in</strong>, under each product, corrects a wrong one: choose Shelf stable, Freezer or Refrigerated and the page moves it. Corrections are saved in <code>reference/temperature_overrides.json</code> (with each product's name, so the file reads easily; it's kept in git). "Automatic" undoes yours. Hover over the list to see what the guess was based on.</li>
+    <li>The order is the website's first-published time, to the second (several products often go up the same day). Each product shows the date and how many days before the snapshot that was; a product can reach the store a little before or after its website date.</li>
+    <li><strong>Back on the site</strong>: products published again in the 30 days before the snapshot but not marked New, most likely returning seasonal products, with where they're kept. They don't take a spot.</li>
+    <li><strong>Print</strong> gives the shelf cards four to a row, then the freezer and refrigerated lists, with the store and snapshot date at the top; the Belongs in controls are left off.</li>
+  </ul>
+  <h3>Trends (its own tab)</h3>
+  <p>How the catalog changes over time, from two sources; each section says which it uses.</p>
+  <ul>
+    <li><strong>The weekly history</strong> (section 4): one point per full snapshot of one store, so it grows each week. Fields a snapshot didn't capture (labels, the going-fast list) show as gaps, not zeros: a snapshot with labels on fewer than 1% of products didn't ask for them.</li>
+    <li><strong>The website's own dates</strong>: when the website first published each product it lists now (<code>first_published_date</code>). These reach back years, but only for products still listed (discontinued ones are no longer in the catalog, so older months look smaller than they were), and they're when a product went on the site, not necessarily into stores. February 2021, when the website itself launched (136 products), is left out.</li>
+    <li><strong>The tiles</strong> sum it up: products now, new, no longer listed, price changes, the median price <span class="calc-tag">CALC</span>, limited and seasonal products, and launches in the last 12 months.</li>
+    <li><strong>Since the last snapshot</strong> <span class="calc-tag">CALC</span>: the newest snapshot against the newest one at least 3 days older (two captures on the same afternoon say little about a week): every new product (most popular first, with its label and first-published date), every product no longer listed (by its rank then; this can mean sold through, a seasonal end or discontinued), and every price change with its percent.</li>
+    <li><strong>The catalog over time</strong>: per snapshot, products listed by section, products added and no longer listed <span class="calc-tag">CALC</span>, the median price <span class="calc-tag">CALC</span>, and how many products are labeled Limited Time or Limited, and Seasonal.</li>
+    <li><strong>Aisle by aisle</strong>: each aisle's products, change, new, gone and price changes since the comparison snapshot, its median price then and now (a median can move with no price changes, as products arrive and leave), how many of its products are in the top 100 and the change, and its best rank. Sortable.</li>
+    <li><strong>Popularity</strong>: the top 25 now <span class="calc-tag">CALC</span>, each with its rank at the comparison snapshot and in every snapshot; the biggest climbers and fallers in rank <span class="calc-tag">CALC</span> since the comparison snapshot, among the top 300 at either end (further down, scores are small and ranks jump around); and the site's going-fast list. Once two snapshots have that list, it becomes the products most often on it. <strong>Ranks, not scores, are compared</strong>: the score rises through the day, so scores taken at different times don't compare, while the order of products does.</li>
+    <li><strong>Limited and seasonal</strong>: labeled products per aisle, and every labeled product, newest on the site first.</li>
+    <li><strong>Launch history</strong> <span class="calc-tag">CALC</span>: products first published per month for the last 24 months, by section; still-listed products by year first published; where the last 12 months' launches went, by aisle; and everything first published in the last 60 days. The current month is partial.</li>
+    <li>The old address, Table &amp; charts → Trends, opens this tab. The calculations are in <code>src/trends.py</code> (and <code>src/history.py</code>).</li>
+  </ul>
+  <h3>Table &amp; charts</h3>
+  <p>Sub-pages for working in the store, each with its own address (bookmark <code>#table/allergens</code>, say) and a <strong>Print</strong> button that leaves navigation and controls off the paper and stamps the store and snapshot date. Except Overview and All products, they use the <strong>current catalog</strong>: the products in the newest full snapshot. Products seen only in older snapshots may be gone from the store, so they're left out there (and marked "older" in All products), and popularity ranks are computed among current products only.</p>
+  <ul>
+    <li><strong>At a glance</strong> (the first sub-page): headline numbers (the share of all popularity held by the top 10% of products <span class="calc-tag">CALC</span>, new this month, the share that's limited or seasonal, the aisle with the highest median popularity <span class="calc-tag">CALC</span>), then charts you can hover and click:
+      <ul>
+        <li><strong>The store at a glance</strong>: a treemap of sections and aisles; a box's size is its number of products, its color the median popularity. Click to browse the aisle.</li>
+        <li><strong>Price ranges by aisle</strong>: every product as a dot at its price, the aisle's median as a dark line, aisles from cheapest to dearest. Hover a row to find the nearest product; click to open it.</li>
+        <li><strong>Dietary options by aisle</strong> and <strong>Allergens by aisle</strong>: heatmaps of the share of each aisle's products with a dietary label, or whose allergen statement says it contains an allergen (among products with a statement). Click a dietary cell to browse those products. Aisles with fewer than 5 products are left out.</li>
+        <li><strong>New arrivals by month</strong>: the last 24 months by first-published date, stacked by section.</li>
+        <li><strong>How concentrated popularity is</strong> <span class="calc-tag">CALC</span>: products ranked from most to least popular, and the share of all popularity the top x% hold, against a dashed line for equal shares.</li>
+        <li><strong>Where products come from</strong>: countries of origin, with the website's many spellings merged ("Product of USA", "U.S.A.", "Made in United States" are all the United States; a product naming two or more countries counts as "More than one country").</li>
+      </ul>
+      Darker always means more: the color scale runs from pale wheat to deep brown.</li>
+    <li><strong>Overview</strong>: the snapshots, totals, popularity versus price, and arrivals by week.</li>
+    <li><strong>Aisles</strong>: every aisle with its product count, new and limited/seasonal counts, median price <span class="calc-tag">CALC</span>, median popularity <span class="calc-tag">CALC</span> and most popular product. Click an aisle to browse it.</li>
+    <li><strong>New &amp; limited</strong>: new arrivals in the last 7, 30 or 90 days or a year (by first-published date, counted back from the newest one in the snapshot); everything labeled LIMITED TIME, LIMITED or SEASONAL, by aisle; and products with <code>promotion = 1</code>, which look like the website's spotlighted products (the field isn't documented).</li>
+    <li><strong>Allergens</strong>: choose allergens a customer avoids (the nine major US allergens) and see products whose allergen statement doesn't mention them, optionally in one aisle, and with or without "may contain". Statements are read clause by clause (<code>src/allergens.py</code>): "may contain" and "traces of" count as may contain; any other clause naming an allergen counts as contains; tree nuts and fish count by name (almond, pecan, salmon...). Products with no statement are left out, never called allergen-free. <strong>The package label is what counts.</strong></li>
+    <li><strong>Value</strong>: unit prices <span class="calc-tag">CALC</span>, the price divided by the package size, per ounce (pounds become ounces), per fluid ounce (liters, mL, quarts and pints become fluid ounces) or per item (a dozen is 12), cheapest first, by aisle, with each compared to the median; and how many products sell at each price point.</li>
+    <li><strong>Changes</strong>: between the two newest full snapshots of the same store: products added and no longer listed (the query asks for available products, so "no longer listed" can mean sold out or paused, not only discontinued), price changes, and <strong>Trending now</strong> <span class="calc-tag">CALC</span>, the biggest popularity gains. In two full snapshots an hour apart, every score stayed the same or rose, by about 10% on average: the score seems to count recent activity, so a gain shows what's moving now.</li>
+    <li><strong>All products</strong>: every product in the snapshots, searchable and sortable, with a popularity-versus-price chart and the weeks products were first published. The table shows 100 rows at a time ("Show more" for the next 100); search and sorting always cover every product.</li>
+    <li><strong>Popularity</strong> is the website's own score (it can also sort by it). Its meaning isn't documented; higher appears to mean more popular, and it rises through the day, so it seems to count recent activity (see Changes). Whether it's per store or company-wide isn't known. <strong>Rank</strong> <span class="calc-tag">CALC</span> is computed here: 1 = the highest score among current products.</li>
+    <li><strong>Unit price</strong> <span class="calc-tag">CALC</span> (see Value), the aisle, the product's label (Limited Time, Seasonal...) and whether it's in the newest full snapshot ("older" if not).</li>
+    <li><strong>Listed</strong> <span class="calc-tag">CALC</span>: days from a product's first-published date to the snapshot's capture date.</li>
+    <li>The snapshots: where each came from, its store(s), and how much of its paged query it holds. (Older links to <code>#products</code> open this tab.)</li>
+  </ul>
+</section>
+
+
+
+<section class="card guide">
+  <h2>2. Insights (AI)</h2>
+  <p>A panel at the top of Browse showing four cards about the product catalog, written fresh in plain English, each time the page loads, by <code>qwen3.8-27b</code> in LM Studio on your desktop (<code>desktop-upkv7u0</code>), reached over your own Tailscale network (the same setup as the training dashboard). Nothing goes to the internet or to Trader Joe's. It works exactly like that dashboard's Insights:</p>
+  <ol>
+    <li><strong>The statistics are computed exactly, without AI</strong> (<code>src/findings.py</code>), from the current catalog (the newest full snapshot): about 60 findings on popularity (how concentrated it is, the top products overall and per section, the busiest and quietest aisles, price against popularity, new and limited-time products against the rest), prices (median, price endings, extremes, the cheapest and priciest aisles), value (the best price per ounce in each aisle, organic against the rest within the same aisle), a profile of each aisle, dietary labels, allergens, nutrition (protein per calorie, the lowest-sugar snack), countries of origin, and what changed between the two newest full snapshots. Correlations report Pearson r, the number of products and a p-value; group comparisons report both averages and a p-value. "Popularity score" is the website's score, never called sales.</li>
+    <li><strong>The model only words it.</strong> For each card it gets one main finding, plus up to 4 other findings on the same subject (popularity, prices and value, labels, new items, aisles). It may connect one of them when together they say something neither says alone, and must not claim one causes the other; most cards use none. Every number in its text, digits or spelled out ("six"), must appear in the main finding or in a related finding it says it used; otherwise it gets one retry, and then the card shows the finding itself. "The numbers behind this" under each card shows the exact finding and any related ones it drew on. "See the data" opens the page it comes from. It's also told never to claim what customers think or ask.</li>
+    <li><strong>Written fresh on every load.</strong> Each time the page opens, and each time you press <strong>Show me something new</strong>, a new set is picked (the findings shown longest ago, never what's on screen, one per topic where possible) and the desktop's model writes all four cards at once, in about 5 seconds. Meanwhile each card shows the finding itself, marked <em>Writing…</em>, and the write-ups swap in as they arrive. Each card has up to 90 seconds; a slower one keeps its last saved write-up.</li>
+    <li><strong>When the desktop is off</strong>, the cards show the newest saved write-up of each finding (the tag's tooltip says how old it is), or the finding itself. The laptop's model isn't used here: at about 10 seconds a card it's too slow for every load. The newest 3 write-ups (in <code>data/insights.sqlite3</code>) of each finding are kept for this; when a new snapshot changes a finding's numbers, its old write-ups are deleted.</li>
+  </ol>
+  <ul>
+    <li>The dashboard checks whether the desktop is reachable (at most every 30 seconds). Each write-up records which model wrote it. Try a fresh set from the command line: <code>python3 -m src.insights --try insights</code>.</li>
+    <li><code>python3 -m src.insights --facts</code> prints every finding (no AI). <code>INSIGHTS_WRITER=off</code> stops fresh writing (the tests use it); <code>DESKTOP_LLM_MODEL</code> picks another desktop model; <code>DESKTOP_LLM_URL=off</code> turns the desktop off for this dashboard (saved write-ups only).</li>
+  </ul>
+</section>
+
+
+
+
+
+</main>
+  <footer class="site-foot">Not affiliated with Trader Joe's. Product data and photos from traderjoes.com.</footer>
+</body>
+</html>

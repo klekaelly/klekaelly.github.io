@@ -1,0 +1,309 @@
+{
+  "version": 1,
+  "updated": "2026-11-18",
+  "about": "Component options for the viewer: groupsets (gearing), crank length by frame size, wheels/tires, stems, bars, integrated cockpits, spacers. Lengths in mm, weights in grams, angles in degrees. Groupset \"rotors\" are typical stock sizes [front, rear]; q_factor and chainline in mm. Specs are manufacturer claims typed from memory of public spec sheets on 2026-11-18; anything marked \"verify\": true (or listed in a \"verify\" array of field names) should be checked against the maker's current spec page before being shown as fact. Cog lists run smallest to largest.",
+
+  "groupsets": [
+    {
+      "id": "shimano-105-r7100", "brand": "Shimano", "name": "105 R7100 (12-speed, Di2 or mechanical)",
+      "kind": "road", "speeds": 12, "drive": "2x", "front_derailleur": true,
+      "chainrings": [[50, 34], [52, 36]],
+      "cassettes": [
+        { "name": "11-34", "cogs": [11, 12, 13, 14, 15, 17, 19, 21, 24, 27, 30, 34] },
+        { "name": "11-36", "cogs": [11, 12, 13, 14, 15, 17, 19, 21, 24, 28, 32, 36] }
+      ],
+      "crank_lengths": [160, 165, 170, 172.5, 175],
+      "q_factor": 148, "chainline": 43.5, "rotors": [160, 140],
+      "weight": 2950,
+      "source": "Shimano FC-R7100 / CS-R7100-12 spec pages (bike.shimano.com), from memory",
+      "notes": "Weight is a typical claimed full-group figure for R7170 Di2 disc; mechanical R7120 is similar.",
+      "verify": ["crank_lengths", "q_factor", "weight"]
+    },
+    {
+      "id": "shimano-ultegra-r8100", "brand": "Shimano", "name": "Ultegra R8100 Di2 (12-speed)",
+      "kind": "road", "speeds": 12, "drive": "2x", "front_derailleur": true,
+      "chainrings": [[50, 34], [52, 36]],
+      "cassettes": [
+        { "name": "11-30", "cogs": [11, 12, 13, 14, 15, 16, 17, 19, 21, 24, 27, 30] },
+        { "name": "11-34", "cogs": [11, 12, 13, 14, 15, 17, 19, 21, 24, 27, 30, 34] }
+      ],
+      "crank_lengths": [160, 165, 170, 172.5, 175],
+      "q_factor": 148, "chainline": 43.5, "rotors": [160, 140],
+      "weight": 2510,
+      "source": "Shimano FC-R8100 / CS-R8100-12 spec pages (bike.shimano.com), from memory",
+      "verify": ["crank_lengths", "q_factor", "weight"]
+    },
+    {
+      "id": "shimano-dura-ace-r9200", "brand": "Shimano", "name": "Dura-Ace R9200 Di2 (12-speed)",
+      "kind": "road", "speeds": 12, "drive": "2x", "front_derailleur": true,
+      "chainrings": [[50, 34], [52, 36], [54, 40]],
+      "cassettes": [
+        { "name": "11-30", "cogs": [11, 12, 13, 14, 15, 16, 17, 19, 21, 24, 27, 30] },
+        { "name": "11-34", "cogs": [11, 12, 13, 14, 15, 17, 19, 21, 24, 27, 30, 34] }
+      ],
+      "crank_lengths": [160, 165, 167.5, 170, 172.5, 175, 177.5, 180],
+      "q_factor": 148, "chainline": 43.5, "rotors": [160, 140],
+      "weight": 2316,
+      "source": "Shimano FC-R9200 / CS-R9200-12 spec pages (bike.shimano.com), from memory",
+      "verify": ["crank_lengths", "q_factor", "weight"]
+    },
+    {
+      "id": "shimano-grx-2x-12", "brand": "Shimano", "name": "GRX 2x (RX820/RX610, 12-speed)",
+      "kind": "gravel", "speeds": 12, "drive": "2x", "front_derailleur": true,
+      "chainrings": [[48, 31], [46, 30]],
+      "cassettes": [
+        { "name": "11-34", "cogs": [11, 12, 13, 14, 15, 17, 19, 21, 24, 27, 30, 34] },
+        { "name": "11-36", "cogs": [11, 12, 13, 14, 15, 17, 19, 21, 24, 28, 32, 36] }
+      ],
+      "crank_lengths": [165, 170, 172.5, 175],
+      "q_factor": 150.5, "chainline": 47.5, "rotors": [160, 140],
+      "weight": 2700,
+      "source": "Shimano GRX 12-speed launch spec (2023), from memory",
+      "notes": "48-31 is the RX820-level crank, 46-30 the RX610-level crank. Gravel 2x cranks sit 2.5 mm further out than road.",
+      "verify": true
+    },
+    {
+      "id": "shimano-grx-1x-12", "brand": "Shimano", "name": "GRX 1x (RX820, 12-speed)",
+      "kind": "gravel", "speeds": 12, "drive": "1x", "front_derailleur": false,
+      "chainrings": [[38], [40], [42]],
+      "cassettes": [
+        { "name": "10-45", "cogs": [10, 12, 14, 16, 18, 21, 24, 28, 32, 36, 40, 45] },
+        { "name": "10-51", "cogs": [10, 12, 14, 16, 18, 21, 24, 28, 33, 39, 45, 51] }
+      ],
+      "crank_lengths": [165, 170, 172.5, 175],
+      "q_factor": 148, "chainline": 49.5, "rotors": [160, 140],
+      "weight": 2600,
+      "source": "Shimano GRX RX820 1x spec (2023) and Deore XT M8100 10-45 / 10-51 cog lists, from memory",
+      "verify": true
+    },
+    {
+      "id": "sram-rival-axs", "brand": "SRAM", "name": "Rival AXS (12-speed)",
+      "kind": "road", "speeds": 12, "drive": "2x", "front_derailleur": true,
+      "chainrings": [[48, 35], [46, 33], [43, 30]],
+      "cassettes": [
+        { "name": "10-30", "cogs": [10, 11, 12, 13, 14, 15, 17, 19, 21, 24, 27, 30] },
+        { "name": "10-36", "cogs": [10, 11, 12, 13, 15, 17, 19, 21, 24, 28, 32, 36] }
+      ],
+      "crank_lengths": [160, 165, 167.5, 170, 172.5, 175],
+      "q_factor": 145.5, "chainline": 45, "rotors": [160, 140],
+      "weight": 3000,
+      "source": "sram.com Rival AXS crankset and XG-1250 cassette pages, from memory",
+      "notes": "43/30 is the 'wide' crank (Q-factor about 151) for wider tires.",
+      "verify": ["crank_lengths", "q_factor", "weight"]
+    },
+    {
+      "id": "sram-force-axs", "brand": "SRAM", "name": "Force AXS (12-speed, 2023 D2)",
+      "kind": "road", "speeds": 12, "drive": "2x", "front_derailleur": true,
+      "chainrings": [[50, 37], [48, 35], [46, 33], [43, 30]],
+      "cassettes": [
+        { "name": "10-28", "cogs": [10, 11, 12, 13, 14, 15, 17, 19, 21, 23, 25, 28] },
+        { "name": "10-30", "cogs": [10, 11, 12, 13, 14, 15, 17, 19, 21, 24, 27, 30] },
+        { "name": "10-33", "cogs": [10, 11, 12, 13, 14, 15, 17, 19, 21, 24, 28, 33] },
+        { "name": "10-36", "cogs": [10, 11, 12, 13, 15, 17, 19, 21, 24, 28, 32, 36] }
+      ],
+      "crank_lengths": [160, 165, 167.5, 170, 172.5, 175],
+      "q_factor": 145, "chainline": 45, "rotors": [160, 140],
+      "weight": 2730,
+      "source": "sram.com Force AXS (D2) crankset and XG-1270 cassette pages, from memory",
+      "verify": ["chainrings", "crank_lengths", "q_factor", "weight"]
+    },
+    {
+      "id": "sram-red-axs-2019", "brand": "SRAM", "name": "Red eTap AXS (12-speed, 2019 D1)",
+      "kind": "road", "speeds": 12, "drive": "2x", "front_derailleur": true,
+      "chainrings": [[50, 37], [48, 35], [46, 33]],
+      "cassettes": [
+        { "name": "10-26", "cogs": [10, 11, 12, 13, 14, 15, 16, 17, 19, 21, 23, 26] },
+        { "name": "10-28", "cogs": [10, 11, 12, 13, 14, 15, 17, 19, 21, 23, 25, 28] },
+        { "name": "10-33", "cogs": [10, 11, 12, 13, 14, 15, 17, 19, 21, 24, 28, 33] }
+      ],
+      "crank_lengths": [165, 167.5, 170, 172.5, 175],
+      "q_factor": 145, "chainline": 45, "rotors": [160, 140],
+      "weight": 2520,
+      "source": "sram.com Red eTap AXS (2019) crankset and XG-1290 cassette pages, from memory",
+      "verify": ["crank_lengths", "weight"]
+    },
+    {
+      "id": "sram-red-axs-2024", "brand": "SRAM", "name": "Red AXS (12-speed, 2024 E1)",
+      "kind": "road", "speeds": 12, "drive": "2x", "front_derailleur": true,
+      "chainrings": [[46, 33], [48, 35], [50, 37], [52, 39], [54, 41], [56, 43]],
+      "cassettes": [
+        { "name": "10-28", "cogs": [10, 11, 12, 13, 14, 15, 17, 19, 21, 23, 25, 28] },
+        { "name": "10-30", "cogs": [10, 11, 12, 13, 14, 15, 17, 19, 21, 24, 27, 30] },
+        { "name": "10-33", "cogs": [10, 11, 12, 13, 14, 15, 17, 19, 21, 24, 28, 33] }
+      ],
+      "crank_lengths": [160, 165, 167.5, 170, 172.5, 175],
+      "q_factor": 143.5, "chainline": 45, "rotors": [160, 140],
+      "weight": 2500,
+      "source": "sram.com Red AXS (E1, launched 2024) launch materials, from memory",
+      "notes": "SRAM narrowed the Q-factor on E1; claimed group weight is about 2.5 kg with the power meter crank.",
+      "verify": true
+    },
+    {
+      "id": "sram-rival-xplr-axs", "brand": "SRAM", "name": "Rival XPLR AXS (1x, 12-speed)",
+      "kind": "gravel", "speeds": 12, "drive": "1x", "front_derailleur": false,
+      "chainrings": [[38], [40], [42], [44], [46]],
+      "cassettes": [
+        { "name": "10-44", "cogs": [10, 11, 13, 15, 17, 19, 21, 24, 28, 32, 38, 44] }
+      ],
+      "crank_lengths": [160, 165, 167.5, 170, 172.5, 175],
+      "q_factor": 151, "chainline": 47.5, "rotors": [160, 160],
+      "weight": 2900,
+      "source": "sram.com Rival XPLR AXS and XG-1251 cassette pages, from memory",
+      "verify": ["chainrings", "crank_lengths", "q_factor", "weight"]
+    },
+    {
+      "id": "sram-apex-xplr-axs", "brand": "SRAM", "name": "Apex XPLR AXS (1x, 12-speed)",
+      "kind": "gravel", "speeds": 12, "drive": "1x", "front_derailleur": false,
+      "chainrings": [[38], [40], [42], [44], [46]],
+      "cassettes": [
+        { "name": "11-44", "cogs": [11, 13, 15, 17, 19, 21, 24, 28, 32, 36, 40, 44] }
+      ],
+      "crank_lengths": [165, 170, 172.5, 175],
+      "q_factor": 151, "chainline": 47.5, "rotors": [160, 160],
+      "weight": 3300,
+      "source": "sram.com Apex XPLR AXS and PG-1231 XPLR cassette pages (2022), from memory",
+      "verify": true
+    }
+  ],
+
+  "crank_length_by_size": {
+    "about": "Rule of thumb that matches how brands spec stock bikes (e.g. Cannondale SuperSix EVO 44/48 165, 51/54 170, 56/58 172.5, 60/62 175). Uses a size index = stack + 1.5 x reach so endurance and race frames of the same rider size land on the same crank. If the fit gives a crank length (from inseam/femur), that wins: it is snapped to the nearest length the groupset offers.",
+    "index": "stack + 1.5 * reach",
+    "rules": [
+      { "below": 1030, "crank": 160 },
+      { "below": 1090, "crank": 165 },
+      { "below": 1145, "crank": 170 },
+      { "below": 1200, "crank": 172.5 },
+      { "below": null, "crank": 175 }
+    ],
+    "source": "Stock specs on Cannondale, Specialized, Trek and Canyon size runs; thresholds fitted to the SuperSix EVO chart (stack/reach 504/370 to 634/406)."
+  },
+
+  "wheels": {
+    "rims": [
+      { "id": "700c", "name": "700c (ISO 622)", "bsd": 622 },
+      { "id": "650b", "name": "650b (ISO 584)", "bsd": 584 }
+    ],
+    "tire_widths": [25, 28, 30, 32, 35, 38, 40, 42, 45, 47, 50],
+    "tire_height": {
+      "about": "Mounted, inflated tire height above the bead seat is roughly equal to the measured width on modern 19-25 mm internal rims (wheel diameter = BSD + 2 x height). Checks: 700x25 ~2105 mm, 700x28 ~2136, 700x32 ~2155 circumference in common computer tables.",
+      "factor": 1.0,
+      "source": "ETRTO sizing + common bike computer wheel-size tables (e.g. Garmin/Wahoo), from memory"
+    },
+    "rim_depths": [
+      { "id": "shallow", "name": "Shallow alloy (25 mm)", "depth": 25, "spokes": [28, 28] },
+      { "id": "35", "name": "35 mm carbon", "depth": 35, "spokes": [24, 24] },
+      { "id": "45", "name": "45 mm carbon", "depth": 45, "spokes": [21, 24] },
+      { "id": "60", "name": "60 mm carbon", "depth": 60, "spokes": [21, 24] }
+    ],
+    "spoke_counts": [16, 18, 20, 21, 24, 28, 32],
+    "rim_external_width": 28,
+    "source": "Typical road/gravel wheel specs (e.g. Zipp 303/353/404/454, Roval Rapide, DT Swiss ARC). Spokes listed as [front, rear].",
+    "notes": "21-spoke wheels use 2:1 lacing (14 drive side, 7 non-drive) on some brands; the viewer just spaces them evenly."
+  },
+
+  "stems": {
+    "lengths": [70, 80, 90, 100, 110, 120, 130, 140],
+    "angles": [-17, -6, 6, 17],
+    "stack_height": 40,
+    "about": "Length is center of steerer to center of the bar clamp. Angle is measured from square-to-the-steerer; -6 on a 73 degree head tube points 11 degrees below level, -17 is about level. Stack height is how much steerer the stem clamp uses (road stems 38-42).",
+    "source": "Common road stem catalogs (PRO, Zipp, Ritchey, Deda)"
+  },
+
+  "bars": {
+    "widths": [360, 380, 400, 420, 440, 460],
+    "reaches": [65, 70, 75, 80, 85, 90],
+    "drops": [115, 120, 125, 130, 135],
+    "flares": [0, 6, 12, 16, 20],
+    "about": "Width is center-to-center at the hoods (brands differ: some measure at the drop ends). Reach: from the clamp center forward to the furthest point of the bend. Drop: from the clamp center down to the center of the drop section. Flare is how far the drops angle outward (gravel bars).",
+    "models": [
+      { "id": "compact-road", "name": "Compact road (generic)", "reach": 80, "drop": 125, "flare": 0, "widths": [380, 400, 420, 440] },
+      { "id": "zipp-sl70", "name": "Zipp Service Course SL-70", "reach": 70, "drop": 128, "flare": 0, "widths": [380, 400, 420, 440, 460], "verify": true },
+      { "id": "pro-vibe", "name": "PRO Vibe alloy", "reach": 80, "drop": 125, "flare": 0, "widths": [380, 400, 420, 440], "verify": true },
+      { "id": "ritchey-venturemax", "name": "Ritchey WCS VentureMax (gravel)", "reach": 73, "drop": 102, "flare": 24, "widths": [400, 420, 440, 460], "verify": true },
+      { "id": "salsa-cowchipper", "name": "Salsa Cowchipper (gravel)", "reach": 75, "drop": 116, "flare": 24, "widths": [420, 440, 460], "verify": true }
+    ],
+    "source": "Maker spec pages, from memory"
+  },
+
+  "cockpits": [
+    {
+      "id": "cannondale-systembar-r-one", "name": "Cannondale SystemBar R-One (SuperSix EVO stock)",
+      "integrated": true, "aero_tops": true,
+      "combos": [
+        { "length": 90, "width": 380 }, { "length": 100, "width": 400 }, { "length": 110, "width": 420 },
+        { "length": 120, "width": 420 }, { "length": 130, "width": 440 }
+      ],
+      "angle": -8, "reach": 80, "drop": 125, "flare": 0, "stack_height": 40,
+      "source": "cannondale.com SuperSix EVO Gen 4 spec (size-specific stock cockpit), from memory",
+      "verify": true
+    },
+    {
+      "id": "roval-rapide-cockpit", "name": "Roval Rapide Cockpit (Specialized Tarmac SL8)",
+      "integrated": true, "aero_tops": true,
+      "combos": [
+        { "length": 90, "width": 380 }, { "length": 100, "width": 400 }, { "length": 110, "width": 400 },
+        { "length": 110, "width": 420 }, { "length": 120, "width": 420 }, { "length": 130, "width": 440 }
+      ],
+      "angle": -6, "reach": 75, "drop": 125, "flare": 0, "stack_height": 40,
+      "source": "specialized.com Roval Rapide Cockpit spec, from memory",
+      "notes": "Width measured at the hoods; the drops are a little wider.",
+      "verify": true
+    },
+    {
+      "id": "canyon-cp0018", "name": "Canyon CP0018 Aerocockpit (Aeroad)",
+      "integrated": true, "aero_tops": true,
+      "combos": [
+        { "length": 90, "width": 380 }, { "length": 100, "width": 400 }, { "length": 110, "width": 400 },
+        { "length": 110, "width": 420 }, { "length": 120, "width": 420 }
+      ],
+      "angle": -10, "reach": 85, "drop": 125, "flare": 0, "stack_height": 40,
+      "source": "canyon.com Aeroad CP0018 spec, from memory",
+      "notes": "The current Aeroad bar adjusts width by 20 mm via sliding inserts.",
+      "verify": true
+    }
+  ],
+
+  "spacers": {
+    "sizes": [2.5, 5, 10, 15, 20],
+    "max_typical": 40,
+    "headset_cap": 8,
+    "top_cap": 5,
+    "about": "Spacers go between the headset top cover and the stem. Most carbon steerers allow 30-40 mm in total. headset_cap: top cover height above the frame's head tube top; top_cap: the cap above the stem.",
+    "source": "Typical road headset and steerer limits (manufacturer manuals)"
+  },
+
+  "saddles": {
+    "default": "flat-race",
+    "types": [
+      { "id": "flat-race", "name": "Flat race", "length": 270, "width": 138, "rail_to_top": 43,
+        "note": "Flat top, firm. You can move fore and aft on it; most stock road bikes come with one like this." },
+      { "id": "classic", "name": "Classic, long nose", "length": 280, "width": 132, "rail_to_top": 45,
+        "note": "Long and narrow, rounded across. Plenty of room to slide forward on the nose for efforts." },
+      { "id": "short-nose", "name": "Short nose, cut-out", "length": 245, "width": 143, "rail_to_top": 48,
+        "note": "Stubby nose and a pressure-relief channel, for low, rotated-forward positions. Riders often sit a little further forward and lower it a few mm." },
+      { "id": "wide-endurance", "name": "Wide, padded (endurance)", "length": 260, "width": 155, "rail_to_top": 55,
+        "note": "Wider rear for upright positions that put more weight on the sit bones; thicker padding." },
+      { "id": "gravel", "name": "Gravel, short and wide", "length": 252, "width": 148, "rail_to_top": 52,
+        "note": "Short nose like a race saddle, wider and softer for rough ground." },
+      { "id": "tt", "name": "Time trial, split nose", "length": 250, "width": 128, "rail_to_top": 50,
+        "note": "Two padded nose prongs and no real rear: you sit on the nose in an aero position." }
+    ],
+    "tilt": [-8, -6, -4, -3, -2, -1, 0, 1, 2, 3, 4],
+    "about": "Generic saddle shapes, not brand models. Length nose to tail, width at the widest point, rail_to_top: height from the rails to the top where you sit. Tilt: degrees of the top line (nose up +, nose down -); fitters usually start level and adjust 1-3 deg.",
+    "source": "Typical dimensions of road, gravel and TT saddles on sale in 2024-2026 (ranges, not one product)"
+  },
+
+  "cleats": {
+    "fore": [-10, -5, 0, 5, 10, 15, 20, 25, 30],
+    "stance": [0, 2, 4, 6, 8, 10, 12, 16, 20],
+    "about": "fore: how far the ball of the foot sits ahead of the pedal axle, mm (0 = ball over the axle, the classic start; positive = cleat moved back toward the heel, 'midfoot'). stance: extra width per foot from moving the cleat inward or longer pedal axles, mm.",
+    "source": "Common bike-fit starting points (ball of foot over the spindle; midfoot cleat positions up to ~30 mm back)"
+  },
+
+  "saddle": {
+    "length": 270, "short_length": 245, "rail_to_top": 45,
+    "about": "Saddle point used by the viewer: top of the saddle above the rail clamp center (where saddle height is measured along the seat tube line).",
+    "source": "Typical road saddle dimensions"
+  }
+}

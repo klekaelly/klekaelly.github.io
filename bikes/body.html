@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Body model · Bike Frames</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="ui/style.css">
+<link rel="stylesheet" href="ui/body.css">
+<script>window.__errs = []; addEventListener("error", (e) => __errs.push(`${e.message} ${e.filename}:${e.lineno}`), true); addEventListener("unhandledrejection", (e) => __errs.push(String(e.reason) + " " + (e.reason?.stack ?? "")));</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body class="bm">
+<header class="top bm-top">
+  <a class="bm-back" href="./">← Bike frames</a>
+  <div class="bm-title"><h1>Body model</h1><span class="muted">Combine phone scans of yourself into one model</span></div>
+</header>
+
+<aside class="pane left bm-left">
+  <div class="bm-add">
+    <label class="bm-drop" id="drop">
+      <input type="file" id="files" multiple accept=".ply,.obj,.stl,.glb,.mtl,.png,.jpg,.jpeg">
+      <b>Add scans</b>
+      <span class="muted">PLY, OBJ, STL or GLB. Drop them here or click. The files stay in this browser.</span>
+    </label>
+  </div>
+  <ol class="bm-scans" id="scans" aria-label="Scans"></ol>
+  <div id="steps"></div>
+</aside>
+
+<main class="bm-stage" id="stage">
+  <div class="bm-tool" id="tool" aria-live="polite" hidden></div>
+  <div class="bm-busy" id="busy" hidden><span></span></div>
+  <div class="bm-empty" id="empty">
+    <h2>Start with a scan of your whole body</h2>
+    <p>Stand straight, feet a little apart, arms slightly away from your sides. Then add closer scans (a foot, a hand,
+      your head, an arm) and say what each one shows: it's lined up on that part, and in the combination it takes over
+      there. The first whole-body scan is the <b>anchor</b>: the others are moved onto it.</p>
+  </div>
+  <div class="bm-view">
+    <div class="seg" role="group" aria-label="Colours" id="colour">
+      <button type="button" data-c="photo">Photo</button><button type="button" data-c="scan">By scan</button><button type="button" data-c="parts">Parts</button><button type="button" data-c="fit">Fit</button>
+    </div>
+    <div class="seg" role="group" aria-label="Camera" id="cams">
+      <button type="button" data-v="three">3/4</button><button type="button" data-v="front">Front</button><button type="button" data-v="side">Side</button><button type="button" data-v="top">Top</button>
+    </div>
+    <label class="bm-chk"><input type="checkbox" id="showcut"> Show what's cut away</label>
+  </div>
+  <div class="bm-legend" id="legend" hidden></div>
+  <p class="bm-hint" id="hint"></p>
+  <div class="bm-nav" id="nav" role="group" aria-label="Move the view">
+    <button type="button" data-nav="left" title="Turn left (←)" aria-label="Turn left">↺</button>
+    <button type="button" data-nav="up" title="Look from higher (↑)" aria-label="Look from higher">⤒</button>
+    <button type="button" data-nav="down" title="Look from lower (↓)" aria-label="Look from lower">⤓</button>
+    <button type="button" data-nav="right" title="Turn right (→)" aria-label="Turn right">↻</button>
+    <span class="sep"></span>
+    <button type="button" data-nav="in" title="Zoom in (+)" aria-label="Zoom in">+</button>
+    <button type="button" data-nav="out" title="Zoom out (−)" aria-label="Zoom out">−</button>
+    <button type="button" data-nav="fit" title="Show everything (F)">Fit</button>
+  </div>
+</main>
+
+<aside class="pane side bm-side" id="side">
+  <h2>Combined model</h2>
+  <p class="muted" id="sum">Add a scan to begin.</p>
+  <div class="row">
+    <button type="button" id="measure" disabled>Measure</button>
+    <button type="button" id="save" disabled>Use in Fit</button>
+    <button type="button" id="download" disabled>Download PLY</button>
+  </div>
+  <div class="bm-auto">
+    <label class="bm-chk2"><input type="checkbox" id="auto-clean"> Leave out noise automatically</label>
+    <label class="bm-range">Strictness <input type="range" id="auto-alpha" min="0.5" max="4" step="0.1" value="2.5" disabled> <span id="auto-alpha-v">2.5 σ</span></label>
+    <p class="muted" id="auto-sum"></p>
+    <p class="muted">Judged against all lined-up scans together and redone whenever they change, so each scan you add makes
+      it surer. Your cut-outs aren't touched: turn it off and the points come back.</p>
+  </div>
+  <div id="meas"></div>
+  <details class="bm-how">
+    <summary>How it works</summary>
+    <ol>
+      <li><b>What's in this scan?</b> A whole body, or one part: a hand, a foot, your head, an arm, a leg, the torso
+        (and which side). Check the size it shows: if a foot reads 2.8 m, the units are wrong; change them there.</li>
+      <li><b>Cut out yourself.</b> A scan of a room has floor, walls and furniture. Click on your body: everything
+        touching it (above the floor) is kept. Erase anything left over with the brush.</li>
+      <li><b>Line up.</b> Each scan is turned and moved onto the anchor. Automatic tries 12 turns and keeps the best;
+        if it lands wrong, match 3 or more points by hand (the same spot on both scans), then refine. Turning is about
+        the vertical only, because the phone keeps the scans upright. A scan of one part goes onto that part of the
+        anchor, held any way (it tries 72 ways round, a few seconds), using the anchor's joints to find the part.</li>
+      <li><b>Combining.</b> Where a scan of one part covers it, the anchor's points of that part are left out, so a
+        detailed hand replaces the anchor's rough one, even held differently. Near the part scan's edge both are kept,
+        so no gap opens at the wrist or ankle.</li>
+      <li><b>Fit colours</b> show how close each point is to the anchor: green within 10 mm, red more than 4 cm. Parts
+        you held differently (an arm) are red: erase them from one scan so the combined model has one arm, not two.</li>
+      <li><b>Line up arms and legs.</b> When your arms (or legs) are held differently in two scans, each limb is
+        turned about the anchor's shoulder, elbow, hip and knee to match the anchor's pose. The scan's points are
+        sorted into body, upper and lower limb by which fits best once turned, and the turn refitted, a few times
+        over; it starts from several directions (hanging down, 45° out, as the anchor holds it) and keeps the best.
+        Near a joint the skin follows partly, so it bends instead of tearing. <b>Parts</b> colours show the sorting;
+        if a joint is off, move it on the anchor.</li>
+      <li><b>Noise</b>: each point's average distance to its 12 nearest neighbours is compared with the usual distance;
+        points more than the strictness (standard deviations) above it are stray. Judged against all scans, a point that
+        another scan confirms has close neighbours, so it stays.</li>
+      <li><b>Moving the view</b>: drag to turn, right-drag (or Shift-drag) to move, scroll to zoom where you point,
+        double-click to turn about that spot. Keys: arrows turn, Shift+arrows move, + and − zoom, F shows everything,
+        1–4 pick a view, Ctrl+Z undoes.</li>
+      <li><b>Measure</b> runs the same landmark finder as the Fit tab on each scan and on the combination, so you can
+        see how much they agree. <b>Use in Fit</b> sends the combination to the Fit tab, where you check the landmarks.</li>
+    </ol>
+  </details>
+</aside>
+
+<script type="module" src="ui/body.js"></script>
+</body>
+</html>

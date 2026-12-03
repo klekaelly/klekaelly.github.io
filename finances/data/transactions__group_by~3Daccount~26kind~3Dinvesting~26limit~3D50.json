@@ -1,0 +1,1 @@
+{"count":70,"money_in":7740.8,"money_out":9200.0,"net":-1459.2,"group_by":"account","groups":[{"key":"a-checking","label":"Everyday checking","count":23,"total":-9200.0,"money_out":9200.0,"money_in":0.0},{"key":"a-401k","label":"Workplace 401(k)","count":47,"total":7740.8,"money_out":0.0,"money_in":7740.8}]}

@@ -1,0 +1,83 @@
+/* The phone layout, loaded last. Everything here applies to narrow screens only (a phone held upright);
+   wide screens are untouched. Opened on a phone through ./dashboard phone (see How it works).
+
+   Same ledger look, rearranged for a thumb: the five sections are a row of words along the bottom of the
+   screen (no icons, as everywhere else here), the masthead is shorter, text boxes and menus are 16px
+   (smaller ones make iPhones zoom in when tapped), and things to tap are larger. */
+
+.phone-only { display: none; }
+
+/* A phone turned sideways gets the regular layout, kept clear of the notch and the rounded corners */
+@media screen {
+  body { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+}
+/* Any touch screen, at any width: iPhones and iPads zoom in on a tapped text box or menu smaller than 16px */
+@media screen and (pointer: coarse) {
+  input, select, textarea { font-size: 16px; }
+}
+
+@media screen and (max-width: 640px) {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    padding-left: max(14px, env(safe-area-inset-left, 0px));
+    padding-right: max(14px, env(safe-area-inset-right, 0px));
+    padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px));   /* room for the row of sections */
+    -webkit-tap-highlight-color: var(--wash);
+  }
+  .phone-only { display: initial; }
+
+  /* ---------- masthead ---------- */
+  .topbar { padding-block: 12px 10px; gap: 8px; }
+  .header-buttons { gap: 6px; width: 100%; }
+  .header-buttons button { min-height: 38px; padding-inline: 10px; }
+  .header-buttons .segmented button { padding-inline: 11px; }
+  .header-buttons .guide-link { margin-left: auto; padding: 9px 0; font-size: 13.5px; }
+
+  /* ---------- the sections: a row of words along the bottom, ruled like the top of a ledger page ---------- */
+  .tabs {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 15;   /* under the drawers (20) and their backdrop (19) */
+    max-width: none; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0;
+    padding: 0 max(4px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(4px, env(safe-area-inset-left, 0px));
+    background: var(--paper); border-top: 3px double var(--ink); border-bottom: 0;
+  }
+  .tabs a {
+    display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 2px; margin: 0;
+    border-bottom: 0; border-top: 2px solid transparent; font-size: 12.5px; white-space: nowrap; letter-spacing: -0.01em;
+  }
+  .tabs a[aria-current="page"] { border-top-color: var(--ink); background: var(--wash); }
+  .tabs .tab-guide { display: none; }       /* How it works: the link in the masthead */
+  .view > .card:first-child, .view > .tiles:first-child { border-top: 0; padding-top: 0; }
+
+  /* ---------- spacing and figures ---------- */
+  main { gap: 16px; padding-bottom: 20px; }
+  .view { gap: 24px; }
+  .grid-2 { gap: 24px; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+  h2.big { font-size: 23px; }
+
+  /* ---------- things to tap ---------- */
+  input, select, textarea { font-size: 16px; }
+  button, select, input[type="search"], input[type="text"], input[type="date"], input[type="number"] { min-height: 38px; }
+  button.link, .sort-btn, .heatmap td.cell button, .icon-btn { min-height: 0; }
+  .segmented button { padding: 7px 11px; }
+  .sort-btn { padding-block: 9px; }
+  th, td { padding-block: 8px; }
+  summary { padding: 7px 0; }
+  input[type="checkbox"] { width: 20px; height: 20px; }
+  .drawer-tabs button { padding-block: 10px; }
+
+  /* ---------- tables: keep the columns, scroll sideways, with a shadow where there's more ---------- */
+  .table-wrap {
+    -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+    margin-right: -14px; padding-right: 14px;
+    background:
+      linear-gradient(to right, var(--paper) 40%, transparent) left / 36px 100% no-repeat local,
+      linear-gradient(to left, var(--paper) 40%, transparent) right / 36px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgba(17, 23, 20, 0.25), transparent) left / 10px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgba(17, 23, 20, 0.25), transparent) right / 10px 100% no-repeat scroll;
+  }
+  .heat-key .steps { flex-wrap: wrap; row-gap: 4px; }
+
+  /* ---------- How it works ---------- */
+  .guide code { white-space: normal; overflow-wrap: anywhere; }
+}

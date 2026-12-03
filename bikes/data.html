@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The data: Bike Frames</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="ui/style.css">
+<link rel="stylesheet" href="ui/guide.css">
+<script>window.__errs = []; addEventListener("error", (e) => __errs.push(`${e.message} ${e.filename}:${e.lineno}`), true); addEventListener("unhandledrejection", (e) => __errs.push(String(e.reason)));</script>
+</head>
+<body class="doc">
+<header class="top">
+  <a href="./">&larr; Back to the viewer</a>
+  <nav aria-label="Pages"><a href="guide.html">How to read this</a><span class="here" aria-current="page">The data</span></nav>
+</header>
+
+<main class="page wide-page">
+<h1>The data</h1>
+<p class="intro">Every frame model in the viewer, where its numbers came from, and whether the frame math reproduces the brand's own chart. Click a name to open it in the viewer. <a href="guide.html#data">How the data is checked</a>.</p>
+
+<div class="stats" id="stats" aria-live="polite"></div>
+<div class="counts chips" id="cat-chips" role="group" aria-label="Filter by category"></div>
+<div class="counts chips" id="brand-chips" role="group" aria-label="Filter by brand"></div>
+
+<div class="filters">
+  <input type="search" id="q" placeholder="Search brand, model, source or notes" aria-label="Search the table" autocomplete="off">
+  <select id="wheel" aria-label="Wheel size"><option value="">Any wheel</option><option value="700c">700c</option><option value="650b">650b</option></select>
+  <select id="flag" aria-label="Show"><option value="">All models</option><option value="derived">With derived values</option><option value="loose">Loose tolerance (above 4 mm)</option><option value="notes">With notes</option></select>
+  <span class="muted" id="shown"></span>
+</div>
+
+<div class="grid-wrap">
+<table class="grid" id="grid" aria-describedby="shown">
+  <thead><tr></tr></thead>
+  <tbody></tbody>
+</table>
+</div>
+<p class="note"><b>Check</b> is the worst gap, over every size, between the wheelbase or front center on the brand's chart and the same number computed from the other measurements (the frame math in <code>frame.js</code>). It must stay within the model's tolerance. &ldquo;chart omits&rdquo; means the chart doesn't list that value, so there is nothing to compare. Values the chart omits are computed and marked <abbr class="derived" title="Computed from the other numbers, not on the brand's chart">c</abbr> in the viewer.</p>
+
+<h2 id="parts" style="margin-top:40px">Component sources</h2>
+<p class="intro" id="parts-intro"></p>
+<div class="tbl-wrap"><table class="doc" id="parts-table"><thead><tr><th>Part</th><th>Kind</th><th>Source</th><th>Verify</th></tr></thead><tbody></tbody></table></div>
+</main>
+
+<script type="module">
+import { framePoints, rowFor } from './frame.js';
+import { CATEGORY_NAME, ROWS } from './ui/data.js';
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeUrl = (u) => /^https?:\/\//.test(u ?? '') ? u : null;
+
+const geo = await (await fetch('geometry.json')).json();
+const models = geo.models;
+
+// Worst chart-vs-math error over the sizes whose chart value was actually given (not derived).
+function check(m) {
+  const out = { wb: null, fc: null };
+  m.sizes.forEach((_, i) => {
+    const g = rowFor(m, i);
+    let P;
+    try { P = framePoints(g); } catch { return; }
+    if (!m.derived?.includes('wheelbase') && g.wheelbase != null) {
+      const e = Math.abs(P.wheelbase - g.wheelbase); out.wb = Math.max(out.wb ?? 0, e);
+    }
+    if (!m.derived?.includes('front_center') && g.front_center != null) {
+      const e = Math.abs(P.frontCenter - g.front_center); out.fc = Math.max(out.fc ?? 0, e);
+    }
+  });
+  out.worst = out.wb == null && out.fc == null ? null : Math.max(out.wb ?? 0, out.fc ?? 0);
+  return out;
+}
+const label = (c) => CATEGORY_NAME[c] ?? c;
+const DNAME = Object.fromEntries(ROWS.map(([k, n]) => [k, n]));
+const recs = models.map((m) => ({
+  m, c: check(m), cat: label(m.category), n: m.sizes.length, tol: m.tolerance_mm ?? 4,
+  search: [m.brand, m.model, m.year, m.source, m.notes, m.tolerance_note, m.category].join(' ').toLowerCase(),
+}));
+
+const COLS = [
+  ['name', 'Model', (r) => `${r.m.brand} ${r.m.model}`, 'name'],
+  ['year', 'Year', (r) => r.m.year ?? 0, 'num'],
+  ['cat', 'Category', (r) => r.cat, ''],
+  ['n', 'Sizes', (r) => r.n, ''],
+  ['wheel', 'Wheel, tire', (r) => `${r.m.wheel.size} ${r.m.wheel.tire_mm}`, ''],
+  ['source', 'Source', (r) => r.m.source_url ?? r.m.source, ''],
+  ['read', 'Read', (r) => r.m.read ?? '', ''],
+  ['derived', 'Derived', (r) => (r.m.derived ?? []).length, ''],
+  ['check', 'Check, mm', (r) => r.c.worst ?? -1, 'num'],
+  ['tol', 'Tolerance, mm', (r) => r.tol, 'num'],
+  ['notes', 'Notes', (r) => [r.m.tolerance_note, r.m.notes].filter(Boolean).join(' '), ''],
+];
+$('#grid thead tr').innerHTML = COLS.map(([k, t, , cls]) =>
+  `<th scope="col" class="${cls}" data-k="${k}"><button type="button">${t}</button></th>`).join('');
+
+const state = { sort: 'name', dir: 1, cat: '', brand: '', q: '', wheel: '', flag: '' };
+
+function sizesText(m) {
+  const s = m.sizes; return s.length > 6 ? `${s[0]} to ${s[s.length - 1]}` : s.join(', ');
+}
+function cell(k, r) {
+  const m = r.m;
+  switch (k) {
+    case 'name': return `<td class="name"><a href="./#m=${encodeURIComponent(m.id)}">${esc(m.model)}</a><small>${esc(m.brand)}</small></td>`;
+    case 'year': return `<td class="num">${m.year ?? '–'}</td>`;
+    case 'cat': return `<td>${esc(r.cat)}</td>`;
+    case 'n': return `<td class="szcol" title="${esc(m.sizes.join(', '))}"><b>${r.n}</b>: <span class="muted">${esc(sizesText(m))}</span></td>`;
+    case 'wheel': return `<td>${esc(m.wheel.size)}, ${m.wheel.tire_mm} mm</td>`;
+    case 'source': {
+      const u = safeUrl(m.source_url);
+      let host = ''; try { host = new URL(u).hostname.replace(/^www\./, ''); } catch {}
+      return `<td class="src">${u ? `<a href="${esc(u)}" rel="noopener noreferrer" target="_blank">${esc(host)}</a>` : ''}<div class="muted">${esc(m.source)}</div></td>`;
+    }
+    case 'read': return `<td>${esc(m.read)}</td>`;
+    case 'derived': {
+      const d = m.derived ?? [];
+      return `<td>${d.length ? d.map((x) => `<span class="pill rule" title="Computed, not on the chart">${esc(DNAME[x] ?? x)}</span>`).join(' ') : '<span class="faintv">none</span>'}</td>`;
+    }
+    case 'check': {
+      if (r.c.worst == null) return '<td class="num faintv">chart omits</td>';
+      const cls = r.c.worst > r.tol ? 'bad' : r.c.worst > r.tol * 0.75 ? 'warn' : 'ok';
+      const t = `Wheelbase: ${r.c.wb == null ? 'chart omits' : r.c.wb.toFixed(1) + ' mm'}; front center: ${r.c.fc == null ? 'chart omits' : r.c.fc.toFixed(1) + ' mm'}`;
+      return `<td class="num ${cls}" title="${esc(t)}">${r.c.worst.toFixed(1)}</td>`;
+    }
+    case 'tol': return `<td class="num${r.tol > 4 ? ' warn' : ''}">${r.tol}</td>`;
+    case 'notes': return `<td class="long">${esc([m.tolerance_note, m.notes].filter(Boolean).join(' '))}</td>`;
+  }
+}
+
+function visible() {
+  const q = state.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  return recs.filter((r) =>
+    (!state.cat || r.m.category === state.cat) && (!state.brand || r.m.brand === state.brand) &&
+    (!state.wheel || r.m.wheel.size === state.wheel) &&
+    (!state.flag || (state.flag === 'derived' ? (r.m.derived ?? []).length : state.flag === 'loose' ? r.tol > 4 : !!(r.m.notes || r.m.tolerance_note))) &&
+    q.every((w) => r.search.includes(w)));
+}
+
+function render() {
+  const col = COLS.find(([k]) => k === state.sort);
+  const rows = visible().sort((a, b) => {
+    const x = col[2](a), y = col[2](b);
+    const d = typeof x === 'number' ? x - y : String(x).localeCompare(String(y), undefined, { numeric: true });
+    return (d || a.m.id.localeCompare(b.m.id)) * state.dir;
+  });
+  $('#grid tbody').innerHTML = rows.map((r) => `<tr data-id="${esc(r.m.id)}">${COLS.map(([k]) => cell(k, r)).join('')}</tr>`).join('');
+  $('#shown').textContent = `${rows.length} of ${recs.length} models`;
+  document.querySelectorAll('#grid thead th').forEach((th) =>
+    th.setAttribute('aria-sort', th.dataset.k === state.sort ? (state.dir > 0 ? 'ascending' : 'descending') : 'none'));
+  document.querySelectorAll('#cat-chips .chip, #brand-chips .chip').forEach((b) =>
+    b.setAttribute('aria-pressed', String((b.dataset.cat ?? b.dataset.brand) === (b.dataset.cat != null ? state.cat : state.brand))));
+}
+
+// Counts at the top.
+const count = (f) => { const c = new Map(); recs.forEach((r) => c.set(f(r), (c.get(f(r)) ?? 0) + 1)); return c; };
+const brands = [...count((r) => r.m.brand)].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+const cats = [...count((r) => r.m.category)].sort((a, b) => b[1] - a[1]);
+const nSizes = recs.reduce((s, r) => s + r.n, 0);
+const derivedN = recs.filter((r) => (r.m.derived ?? []).length).length;
+const worst = recs.reduce((w, r) => Math.max(w, r.c.worst ?? 0), 0);
+$('#stats').innerHTML =
+  `<span class="stat"><b>${recs.length}</b>models</span><span class="stat"><b>${brands.length}</b>brands</span>` +
+  `<span class="stat"><b>${nSizes}</b>frame sizes</span><span class="stat"><b>${derivedN}</b>models with derived values</span>` +
+  `<span class="stat"><b>${worst.toFixed(1)}</b>mm worst chart-vs-math gap</span>`;
+$('#cat-chips').innerHTML = `<button type="button" class="chip" data-cat="">All categories</button>` +
+  cats.map(([c, n]) => `<button type="button" class="chip" data-cat="${esc(c)}">${esc(label(c))} <i>${n}</i></button>`).join('');
+$('#brand-chips').innerHTML = `<button type="button" class="chip" data-brand="">All brands</button>` +
+  brands.map(([b, n]) => `<button type="button" class="chip" data-brand="${esc(b)}">${esc(b)} <i>${n}</i></button>`).join('');
+
+document.addEventListener('click', (e) => {
+  const th = e.target.closest('#grid thead th');
+  if (th) { const k = th.dataset.k; state.dir = state.sort === k ? -state.dir : 1; state.sort = k; render(); return; }
+  const chip = e.target.closest('.chip');
+  if (chip && chip.dataset.cat != null) { state.cat = chip.dataset.cat; render(); }
+  else if (chip && chip.dataset.brand != null) { state.brand = chip.dataset.brand; render(); }
+});
+$('#q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
+$('#wheel').addEventListener('change', (e) => { state.wheel = e.target.value; render(); });
+$('#flag').addEventListener('change', (e) => { state.flag = e.target.value; render(); });
+render();
+
+// Components and their verify flags.
+try {
+  const c = await (await fetch('components.json')).json();
+  const flag = (v) => v === true ? '<span class="verify">verify all</span>' : Array.isArray(v) && v.length ? `<span class="verify">verify: ${esc(v.join(', '))}</span>` : '<span class="muted">no flag</span>';
+  const rows = [];
+  for (const g of c.groupsets ?? []) rows.push([g.name, `Groupset, ${g.kind}`, g.source, g.verify, g.brand]);
+  for (const k of c.cockpits ?? []) rows.push([k.name, 'Integrated cockpit', k.source, k.verify]);
+  for (const b of c.bars?.models ?? []) rows.push([b.name, 'Handlebar', b.source ?? c.bars.source, b.verify]);
+  for (const [key, label] of [['crank_length_by_size', 'Crank length by size rule'], ['wheels', 'Wheels and tires'], ['stems', 'Stems'], ['bars', 'Handlebar options'], ['spacers', 'Spacers'], ['saddle', 'Saddle']]) {
+    const s = c[key]; if (s) rows.push([label, 'Table', s.source, s.verify]);
+  }
+  $('#parts-intro').innerHTML = esc(c.about ?? '') + ` Updated ${esc(c.updated ?? '')}.`;
+  $('#parts-table tbody').innerHTML = rows.map(([n, k, s, v]) =>
+    `<tr><td>${esc(n)}</td><td>${esc(k)}</td><td>${esc(s ?? '')}</td><td>${flag(v)}</td></tr>`).join('');
+} catch (err) {
+  $('#parts-intro').textContent = 'Component data could not be loaded: ' + err.message;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+/* Notes: the write-ups. The bench frame from style.css, with the article on a sheet in the project's own colors. */
+
+.note-top { max-width: 72rem; margin: 0 auto; padding: 1.5rem var(--gutter) 0; }
+.note-top a { color: var(--mist); font-weight: 600; text-decoration: none; }
+.note-top a:hover { color: var(--chalk); text-decoration: underline; }
+
+.note-head { max-width: 72rem; margin: 0 auto; padding: clamp(2rem, 6vw, 4rem) var(--gutter) clamp(1.5rem, 4vw, 2.5rem); }
+.note-head h1 { margin: 0; font-weight: 750; font-size: clamp(2.5rem, 7vw, 4.5rem); line-height: 1; letter-spacing: -.03em; }
+.note-head .lede { max-width: 36em; }
+
+.article {
+  max-width: 76rem;
+  margin: 0 auto clamp(2rem, 6vw, 4.5rem);
+  padding: clamp(1.75rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4.5rem) clamp(2rem, 5vw, 4rem);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 3px;
+}
+.article > * { max-width: var(--measure); }
+.article > figure, .article > .figures { max-width: none; }
+.article h2 {
+  margin: 2.75rem 0 .75rem;
+  font-size: 1.45rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.2;
+}
+.article h2:first-child { margin-top: 0; }
+.article p, .article li { line-height: 1.65; }
+.article p { margin: 0 0 1rem; }
+.article ul, .article ol { margin: 0 0 1rem; padding-left: 1.25rem; }
+.article li { margin: .3rem 0; }
+.article ol.steps { padding-left: 0; list-style: none; counter-reset: step; }
+.article ol.steps li { counter-increment: step; display: grid; grid-template-columns: 2rem 1fr; gap: .5rem; padding: .55rem 0; border-top: 1px solid var(--rule); margin: 0; }
+.article ol.steps li:last-child { border-bottom: 1px solid var(--rule); }
+.article ol.steps li::before { content: counter(step); font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.article strong { font-weight: 700; }
+.article a { color: var(--accent); }
+
+.article figure { margin: 2rem 0 2.25rem; }
+.article figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 2px; background: #fff; }
+.article figcaption { margin-top: .6rem; font-size: .92rem; color: var(--ink-2); max-width: var(--measure); }
+.figures { display: grid; grid-template-columns: 3fr 1fr; gap: clamp(1rem, 3vw, 2rem); align-items: start; margin: 2rem 0 2.25rem; }
+.figures figure { margin: 0; }
+.article .made { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: .92rem; color: var(--ink-2); }
+
+/* Jobs: the writing desk. Colors from its app.css. */
+.note-jobs { --paper: #ffffff; --ink: #1e2531; --ink-2: #5d6570; --rule: #c9d1c6; --accent: #2448b8; }
+.note-jobs h2 { font-family: "C059", "Century Schoolbook", Georgia, serif; font-size: 1.6rem; }
+/* Chat: cool paper and the desktop's lamp. Colors from its app.css (accent darkened for text contrast). */
+.note-chat { --paper: #fbfcfc; --ink: #1a2027; --ink-2: #57616c; --rule: #d6dbe0; --accent: #a8530a; }
+/* How I work: the bench's own paper. */
+.note-how { --paper: #f6f7f5; --ink: #1a2430; --ink-2: #555f6a; --rule: #cfd5d9; --accent: #24584a; }
+
+/* Home page list of notes */
+.notes-list { max-width: 72rem; margin: 0 auto; padding: clamp(3rem, 8vw, 5rem) var(--gutter); }
+.notes-list h2 { margin: 0 0 1rem; font-size: 1.5rem; font-weight: 700; letter-spacing: -.01em; }
+.notes-list ul { list-style: none; margin: 0; padding: 0; max-width: 52rem; }
+.notes-list li { display: grid; grid-template-columns: 11rem 1fr; gap: .25rem 1.5rem; padding: 1rem 0; border-top: 1px solid var(--bench-rule); }
+.notes-list li:last-child { border-bottom: 1px solid var(--bench-rule); }
+.notes-list a { font-weight: 700; font-size: 1.125rem; }
+.notes-list p { margin: 0; color: var(--mist); }
+
+@media (max-width: 760px) {
+  .figures { grid-template-columns: 1fr; }
+  .notes-list li { grid-template-columns: 1fr; }
+}

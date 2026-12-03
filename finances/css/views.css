@@ -1,0 +1,70 @@
+/* Tab-specific styles: planner, clickable rows, transactions, the guide. */
+
+/* ---------- planner ---------- */
+.stack-wrap { position: relative; margin: 8px 0 6px; }
+.stack { display: flex; gap: 2px; height: 20px; border-radius: 2px; overflow: hidden; }
+.seg { height: 100%; min-width: 2px; }
+.stack-limit { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--critical); }
+.wrap-legend { flex-wrap: wrap; gap: 6px 14px; margin-bottom: 14px; }
+table.planner td, table.planner th { vertical-align: middle; }
+table.planner .group-row th { padding-top: 16px; font: 600 14px var(--display); color: var(--ink); border-bottom: 1px solid var(--ink); }
+table.planner .group-row th .swatch { margin-right: 7px; }
+table.planner .group-row td { font-weight: 600; border-bottom: 1px solid var(--ink); padding-top: 16px; }
+td.basis { font-weight: 600; color: var(--ink); background: var(--wash); }
+.warn-tag { border-color: var(--critical); color: var(--critical); }
+
+/* ---------- clickable rows ---------- */
+tr.clickable { cursor: pointer; }
+tr.clickable:hover td { background: var(--wash); }
+tr.clickable:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+
+/* ---------- transactions ---------- */
+.filters { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px 16px; margin-top: 10px; }
+.filters .control:first-child { grid-column: span 2; }
+.filters input, .filters select { width: 100%; max-width: none; }
+.filters input[type="search"] { min-width: 0; }
+@media (max-width: 480px) { .filters .control:first-child { grid-column: span 1; } }
+.quick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; }
+.quick button { padding: 2px 10px; font-size: 12.5px; }
+.quick button.active { background: var(--ink); color: var(--paper); }
+.quick button.link { margin-left: 10px; }
+.tx-summary { display: flex; flex-wrap: wrap; gap: 10px 36px; margin-bottom: 12px; }
+.tx-summary > div { display: flex; flex-direction: column; gap: 2px; }
+.tx-summary .label { font-size: 12.5px; color: var(--ink-2); }
+.tx-summary strong { font: 500 21px/1.15 var(--display); }
+td.memo { color: var(--ink-2); max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+td.share { width: 22%; min-width: 80px; }
+.share-bar { display: block; height: 10px; border-radius: 0 2px 2px 0; background: var(--series-2); }
+.share-bar.in { background: var(--series-1); }
+.pager { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; }
+
+/* ---------- How it works guide ---------- */
+.guide-toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 4px 16px; margin-top: 12px; }
+.guide-toc a { font-size: 13.5px; text-decoration: none; padding: 2px 0; }
+.guide-toc a:hover { text-decoration: underline; }
+.guide-intro p { color: var(--ink-2); max-width: 72ch; margin-top: 4px; }
+.guide { line-height: 1.6; scroll-margin-top: 16px; }
+.guide h2 { font-size: 19px; margin-bottom: 8px; }
+.guide h3 { font-size: 14px; color: var(--ink); margin: 20px 0 6px; }
+.guide p, .guide li { max-width: 76ch; }
+.guide p { margin: 6px 0; }
+.guide ul, .guide ol { margin: 6px 0; padding-left: 22px; }
+.guide li { margin: 4px 0; }
+.guide li ul { margin: 2px 0; }
+.guide code {
+  font: 12.5px/1.4 ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  background: var(--wash); border-radius: 2px; padding: 1px 4px; white-space: nowrap;
+}
+.guide td code { white-space: normal; overflow-wrap: anywhere; }
+.guide table { margin: 8px 0; }
+.guide td { white-space: normal; vertical-align: top; min-width: 120px; }
+.guide pre.diagram {
+  font: 12px/1.5 ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; color: var(--ink-2);
+  background: var(--wash); border-left: 3px solid var(--ink); padding: 12px; overflow-x: auto;
+}
+.guide .formula { font-weight: 600; padding: 8px 12px; border-left: 3px solid var(--ink); background: var(--wash); }
+
+/* ---------- left out of charts ---------- */
+td.check, th.check { width: 1%; text-align: center; padding-right: 10px; }
+td.check input { width: 15px; height: 15px; cursor: pointer; }
+tr.excluded-row td:not(.check) { opacity: 0.5; text-decoration: line-through; text-decoration-color: var(--ink-3); }

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bike Frame Viewer</title>
+  <meta name="demo" content="{&quot;now&quot;: &quot;2026-12-02T09:00:00-08:00&quot;, &quot;home&quot;: &quot;/&quot;}">
+  <meta name="description" content="Demo of a 3D bike frame viewer and fit lab, on geometry from the makers' own charts.">
+  <link rel="stylesheet" href="demo/demo.css">
+  <link rel="stylesheet" href="demo/demo-bikes.css">
+  <script src="demo/demo.js"></script>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="ui/style.css">
+<script>window.__errs = []; addEventListener("error", (e) => __errs.push(`${e.message} ${e.filename}:${e.lineno}`), true); addEventListener("unhandledrejection", (e) => __errs.push(String(e.reason) + " " + (e.reason?.stack ?? "")));</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body data-section="frame">
+<header class="top">
+  <button type="button" id="pick" class="pick" aria-haspopup="dialog" aria-controls="picker" title="Change model (M)">
+    <span class="brand" id="brand">Loading…</span>
+    <span class="model"><span id="model-name"></span><span class="caret" aria-hidden="true"></span></span>
+    <span class="meta" id="model-meta"></span>
+  </button>
+  <div class="size-pick">
+    <span class="lbl" id="sizes-l">Size</span>
+    <div id="sizes" class="sizes" role="group" aria-labelledby="sizes-l"></div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections"></nav>
+</header>
+
+<main id="viewer">
+  <div class="cmpbar" id="cmpbar" aria-live="polite"></div>
+  <p class="hint">Drag to spin, scroll to zoom, right-drag to pan. <kbd>←</kbd> <kbd>→</kbd> size, <kbd>M</kbd> model.</p>
+  <div class="views" role="group" aria-label="Camera">
+    <button type="button" data-view="three">3/4</button><button type="button" data-view="side">Side</button>
+    <button type="button" data-view="front">Front</button><button type="button" data-view="top">Top</button>
+  </div>
+</main>
+
+<section class="tab" data-tab="frame" data-label="Geometry">
+  <div class="pane side">
+    <div class="row first">
+      <button type="button" id="play" aria-pressed="false">Play sizes</button>
+      <label><input type="checkbox" id="wheels" checked> Wheels</label>
+      <label><input type="checkbox" id="dims" checked> Measurements</label>
+    </div>
+    <h3>Geometry of every size</h3>
+    <p class="note" id="explain">Point at a measurement to see where it is measured from and to.</p>
+    <div class="wide"><table id="all-sizes" class="all-sizes"></table></div>
+    <p class="note derived-key" hidden><abbr class="derived" title="Computed from the other numbers, not on the brand's chart">c</abbr> computed from the other numbers, not on the brand's chart.</p>
+    <p class="note" id="check"></p>
+    <p class="note" id="source"></p>
+    <p class="note page-links"><a href="guide.html">How to read this</a> · <a href="data.html">All the data and sources</a></p>
+  </div>
+</section>
+
+<section class="tab" data-tab="compare" data-label="Compare" hidden>
+  <div class="pane left">
+    <h2>Compare with</h2>
+    <p class="lede">The second frame is drawn in blue over this one, bottom brackets lined up.</p>
+    <h3>Another size of this model</h3>
+    <div id="cmp-same" class="sizes small" role="group" aria-label="Compare with size"></div>
+    <h3>Another model</h3>
+    <button type="button" id="cmp-pick" class="wide-btn" aria-haspopup="dialog">Choose a model to compare</button>
+    <div id="cmp-other-sizes" class="sizes small" role="group" aria-label="Compare model size"></div>
+    <p class="note" id="cmp-hint"></p>
+  </div>
+  <div class="pane side" id="cmp-table-wrap"></div>
+</section>
+
+<section class="tab" data-tab="map" data-label="Map" hidden>
+  <div class="pane stage-alt" id="map-home"></div>
+  <div class="pane side">
+    <div class="mb-side" id="sv" aria-live="polite"></div>
+    <h3 id="near-title">Near this one</h3>
+    <div class="row near-ctl">
+      <label for="near-mm">Within</label>
+      <input type="range" id="near-mm" min="2" max="40" step="1" value="10" aria-describedby="near-mm-out">
+      <output id="near-mm-out" for="near-mm">10 mm</output>
+    </div>
+    <div id="near"></div>
+  </div>
+</section>
+
+<section class="tab" data-tab="parts" data-label="Parts" hidden>
+  <div class="pane left">
+    <h2>Parts</h2>
+    <p class="lede">Groupset, wheels and cockpit on this frame. The bike and the numbers follow your choices.</p>
+    <div class="row">
+      <label><input type="checkbox" id="pt-show" checked> Show parts on the bike</label>
+      <button type="button" id="pt-reset" class="small-btn">Reset to defaults</button>
+    </div>
+    <h3>Drivetrain</h3>
+    <div class="form">
+      <label for="pt-gs">Groupset</label><select id="pt-gs"></select>
+      <label for="pt-rings">Chainrings</label><select id="pt-rings"></select>
+      <label for="pt-cas">Cassette</label><select id="pt-cas"></select>
+      <label for="pt-crank">Crank length</label><select id="pt-crank"></select>
+    </div>
+    <p class="note" id="pt-crank-note"></p>
+    <h3>Wheels</h3>
+    <div class="form">
+      <span class="lbl" id="pt-rim-l">Wheel</span>
+      <div class="seg" id="pt-rim" role="group" aria-labelledby="pt-rim-l"><button type="button" data-v="700c">700c</button><button type="button" data-v="650b">650b</button></div>
+      <label for="pt-tire">Tire width</label><select id="pt-tire"></select>
+      <label for="pt-depth">Rim depth</label><select id="pt-depth"></select>
+    </div>
+    <h3>Cockpit</h3>
+    <div class="form">
+      <label for="pt-ck">Bar and stem</label><select id="pt-ck"></select>
+      <label for="pt-combo" class="ck-only">Size</label><select id="pt-combo" class="ck-only"></select>
+      <label for="pt-stem" class="sb-only">Stem length</label><select id="pt-stem" class="sb-only"></select>
+      <label for="pt-angle" class="sb-only">Stem angle</label><select id="pt-angle" class="sb-only"></select>
+      <label for="pt-spacers">Spacers</label><select id="pt-spacers"></select>
+      <label for="pt-bw" class="sb-only">Bar width</label><select id="pt-bw" class="sb-only"></select>
+      <label for="pt-br" class="sb-only">Bar reach</label><select id="pt-br" class="sb-only"></select>
+      <label for="pt-bd" class="sb-only">Bar drop</label><select id="pt-bd" class="sb-only"></select>
+      <label for="pt-roll" class="sb-only" title="Rolling the bar in the stem clamp: up brings the hoods higher and closer">Bar tilt</label><select id="pt-roll" class="sb-only"></select>
+    </div>
+    <p class="note" id="pt-ck-note"></p>
+    <h3>Saddle</h3>
+    <div class="form">
+      <label for="pt-saddle">Saddle</label><select id="pt-saddle"></select>
+      <label for="pt-sh">Height</label><span class="unit-in"><input type="number" id="pt-sh" min="450" max="1000" step="1" inputmode="numeric"> mm</span>
+      <label for="pt-sb" title="How far the saddle point (where you sit) is behind the bottom bracket, horizontally">Setback</label><span class="unit-in"><input type="number" id="pt-sb" min="-60" max="200" step="1" inputmode="numeric"> mm</span>
+      <label for="pt-tilt">Tilt</label><select id="pt-tilt"></select>
+    </div>
+    <p class="note" id="pt-saddle-note"></p>
+    <h3>Shoes and cleats</h3>
+    <div class="form">
+      <label for="pt-cf" title="Cleat fore and aft on the shoe">Cleat position</label><select id="pt-cf"></select>
+      <label for="pt-cw" title="Stance width per foot: cleats moved inward, or longer pedal axles">Stance</label><select id="pt-cw"></select>
+    </div>
+    <p class="note" id="pt-cleat-note"></p>
+  </div>
+  <div class="pane side">
+    <h3>What it does to the bike</h3>
+    <table id="pt-read" class="readout pt-read"></table>
+    <div id="pt-warn"></div>
+    <p class="note" id="pt-read-note"></p>
+    <h3>Gears</h3>
+    <div class="row gear-ctl">
+      <div class="seg" id="pt-gview" role="group" aria-label="Show gears as">
+        <button type="button" data-v="speed">Speed</button><button type="button" data-v="inches">Gear inches</button><button type="button" data-v="dev">Metres</button>
+      </div>
+      <select id="pt-cad" aria-label="Cadence"></select>
+    </div>
+    <div id="pt-gears" class="wide"></div>
+    <h3>Compare gearing</h3>
+    <div class="form">
+      <label for="pt-cmp-gs">Compare with</label><select id="pt-cmp-gs"></select>
+      <label for="pt-cmp-rings" class="cmp-only">Chainrings</label><select id="pt-cmp-rings"></select>
+      <label for="pt-cmp-cas" class="cmp-only">Cassette</label><select id="pt-cmp-cas"></select>
+    </div>
+    <div id="pt-ladder" class="ladder"></div>
+  </div>
+</section>
+
+<div id="picker" class="picker" role="dialog" aria-modal="true" aria-labelledby="picker-title" hidden>
+  <div class="picker-box">
+    <div class="picker-head">
+      <h2 id="picker-title">Pick a model</h2>
+      <button type="button" class="close" data-close aria-label="Close">Close</button>
+    </div>
+    <input type="search" id="picker-q" placeholder="Search brand or model" autocomplete="off"
+           role="combobox" aria-expanded="true" aria-controls="picker-list" aria-autocomplete="list">
+    <div class="chips" id="picker-cats" role="group" aria-label="Category"></div>
+    <div id="picker-list" class="picker-list" role="listbox" aria-label="Models"></div>
+    <p class="note picker-foot" id="picker-foot"></p>
+  </div>
+</div>
+
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<div id="map-pop" class="map-pop" role="dialog" aria-label="Frame on the map" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

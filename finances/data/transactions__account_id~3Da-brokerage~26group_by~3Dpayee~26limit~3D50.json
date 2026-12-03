@@ -1,0 +1,1 @@
+{"count":24,"money_in":5610.63,"money_out":647.15,"net":4963.48,"group_by":"payee","groups":[{"key":"p-starting-balance","label":"Starting Balance","count":1,"total":4100.0,"money_out":0.0,"money_in":4100.0},{"key":"p-manual-balance-adjustment","label":"Manual Balance Adjustment","count":23,"total":863.48,"money_out":647.15,"money_in":1510.63}]}

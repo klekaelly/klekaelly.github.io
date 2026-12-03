@@ -1,0 +1,48 @@
+/* Color and type tokens: one light look, like a neighborhood grocer's flyer (cream paper, dark ink, a store red).
+   Light only, on purpose: the page ignores the computer's dark mode. Everything else uses these variables.
+
+   Chart colors (--c1…--c8) were checked with the data-viz palette validator on --surface: all inside the
+   lightness band, above the chroma floor, worst adjacent color-blind ΔE 9.8 and normal-vision ΔE above 15.
+   Mustard (--c4) is under 3:1 against the paper, so charts using it keep their value labels or a table.
+   Text colors are all at least 4.5:1 on both --bg and --surface. */
+
+:root {
+  color-scheme: light;
+  --bg: #f4ecdc;              /* the paper */
+  --surface: #fffcf4;         /* cards: a lighter sheet */
+  --border: #e2d5bb;
+  --grid: #ece2cd;
+  --text: #2a241d;            /* ink */
+  --text-2: #564b3e;
+  --muted: #6f6454;
+  --accent: #b01e2b;          /* store red: buttons, links, the active tab */
+  --accent-dark: #8f1722;
+  --accent-ink: #fffaf0;      /* text on red */
+  --mustard: #d39b06;
+  --sage: #e3ead2;
+  --font-display: "URW Bookman", "Bookman Old Style", "Bookman", "ITC Bookman", Georgia, serif;
+  --font-body: "Ubuntu Sans", "Noto Sans", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+
+  /* charts: categorical slots in fixed order (validated as a set; see above) */
+  --c1: #2463b0;  /* navy */
+  --c2: #d9622b;  /* orange */
+  --c3: #00908a;  /* teal */
+  --c4: #d39b06;  /* mustard */
+  --c5: #d0587f;  /* rose */
+  --c6: #7b8d12;  /* olive */
+  --c7: #9447a8;  /* plum */
+  --c8: #2f8f4e;  /* green */
+  --series-1: var(--c1);
+  --series-2: var(--c2);
+  --series-3: var(--c3);
+  --seq-lo: #f7e6d2;          /* sequential: one warm hue, light to dark */
+  --seq-hi: #7c2d12;
+  --zero-cell: #efe6d4;
+
+  /* status: reserved, always with a sign or label */
+  --good: #2c7438;
+  --critical: #b0261c;
+  --warn-bg: #fbefc8;
+  --warn-border: #dfc06a;
+  --hover: rgba(90, 60, 20, 0.05);
+}

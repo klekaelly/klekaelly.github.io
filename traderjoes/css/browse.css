@@ -1,0 +1,101 @@
+/* Browse page, product cards, shelves and the product page. */
+
+/* ---------- search and filters ---------- */
+.browse-head { display: grid; gap: 12px; }
+.search-row { display: flex; gap: 12px 16px; flex-wrap: wrap; align-items: flex-end; }
+.big-search { flex: 1 1 320px; font-size: 16px; padding: 10px 14px; border-radius: 10px; min-width: 0; }
+.filters { display: grid; gap: 8px; }
+.chip-line { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.chip-line.aisles { padding-left: 12px; border-left: 2px solid var(--border); }
+.fchip {
+  display: inline-flex; gap: 6px; align-items: baseline; padding: 4px 11px; border-radius: 999px; font-size: 13px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; line-height: 1.3;
+}
+.fchip:hover { background: var(--hover); }
+.fchip.on { background: var(--text); border-color: var(--text); color: var(--surface); }
+.fchip.diet { border-color: color-mix(in srgb, var(--good) 45%, var(--border)); }
+.fchip.new { border-color: color-mix(in srgb, var(--c2) 55%, var(--border)); }
+.fchip-n { font-size: 11px; opacity: 0.65; }
+button.link.small { font-size: 12px; }
+.center { text-align: center; }
+
+/* ---------- shelves ---------- */
+.shelves { display: grid; gap: 16px; }
+.view > *, .shelves > *, .pcols > * { min-width: 0; }   /* grid items otherwise widen to fit a shelf's whole row */
+.shelf-head { display: flex; gap: 10px; align-items: baseline; margin: 0 2px 8px; }
+.shelf-head h3 { margin: 0; font-size: 16px; }
+.shelf-row {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 168px; gap: 12px;
+  overflow-x: auto; padding: 2px 2px 10px; scroll-snap-type: x proximity;
+}
+.shelf-row .pcard { scroll-snap-align: start; }
+
+/* ---------- product grid and cards ---------- */
+.grid-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.grid-head h3 { margin: 0; font-size: 16px; }
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 14px; }
+.sentinel { height: 1px; }
+.pcard {
+  display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+  background: var(--surface); color: var(--text); text-decoration: none; transition: transform 0.12s, box-shadow 0.12s;
+}
+.pcard:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08); }
+.pcard:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pcard-body { padding: 8px 10px 10px; display: grid; gap: 3px; }
+.pcard-aisle { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pcard-name {
+  font-weight: 600; font-size: 13.5px; line-height: 1.3; min-height: 2.6em;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.pcard-price { font-size: 13px; }
+.pcard-badges { display: flex; gap: 4px; flex-wrap: wrap; min-height: 18px; }
+.pbadge { font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-2); }
+.pbadge.new { color: var(--c2); border-color: color-mix(in srgb, var(--c2) 50%, transparent); }
+.pbadge.rank { color: var(--c7); border-color: color-mix(in srgb, var(--c7) 45%, transparent); }
+
+/* ---------- photos and icons ---------- */
+.photo { position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; opacity: 0; transition: opacity 0.2s; }
+.photo img.loaded { opacity: 1; }
+.photo-icon {
+  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 56px;
+  background: color-mix(in srgb, var(--c8) 10%, var(--surface));
+  font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+}
+.photo-icon.t1 { background: color-mix(in srgb, var(--c4) 14%, var(--surface)); }
+.photo-icon.t2 { background: color-mix(in srgb, var(--c1) 12%, var(--surface)); }
+.photo-icon.t3 { background: color-mix(in srgb, var(--c7) 11%, var(--surface)); }
+.photo-icon.t4 { background: color-mix(in srgb, var(--c3) 13%, var(--surface)); }
+.photo.large { border-radius: 12px; border: 1px solid var(--border); }
+.photo.large .photo-icon { font-size: 120px; }
+
+/* ---------- product page ---------- */
+.phero { display: grid; grid-template-columns: minmax(220px, 360px) 1fr; gap: 24px; align-items: start; }
+@media (max-width: 720px) { .phero { grid-template-columns: 1fr; } }
+.phero-text { display: grid; gap: 10px; align-content: start; }
+.phero-price { font-size: 20px; font-weight: 600; margin: 0; }
+.crumbs { color: var(--muted); }
+.crumbs button.link { font-size: inherit; }
+.story p { margin: 0 0 8px; line-height: 1.6; max-width: 75ch; }
+.pcols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start; }
+.sub-head { font-size: 14px; margin: 14px 0 6px; }
+.ingredients { line-height: 1.6; }
+.allergens { margin: 0; padding-left: 18px; }
+.details { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; }
+.details dt { color: var(--muted); }
+.details dd { margin: 0; }
+details.raw > summary { cursor: pointer; list-style-position: inside; }
+details.raw[open] > summary { margin-bottom: 10px; }
+
+/* A nutrition label, in the familiar black-rule style */
+.nlabels { display: flex; gap: 16px; flex-wrap: wrap; }
+.nlabel { border: 2px solid var(--text); padding: 6px 8px; width: 280px; max-width: 100%; font-size: 13px; background: var(--surface); }
+.nlabel-panel { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+.nlabel-title { font-size: 26px; font-weight: 800; line-height: 1.1; border-bottom: 1px solid var(--text); padding-bottom: 2px; }
+.nlabel-serving { display: flex; justify-content: space-between; gap: 8px; border-bottom: 8px solid var(--text); padding: 2px 0 4px; }
+.nlabel-cal { display: flex; justify-content: space-between; font-size: 22px; font-weight: 800; border-bottom: 4px solid var(--text); padding: 2px 0; }
+.nlabel-dv { text-align: right; font-weight: 700; border-bottom: 1px solid var(--text); padding: 2px 0; }
+.nlabel-row { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--border); padding: 2px 0; }
+.nlabel-row.indent-1 { padding-left: 14px; }
+.nlabel-row.indent-2 { padding-left: 28px; }
+.pbadge.fast { color: var(--c5); border-color: color-mix(in srgb, var(--c5) 50%, transparent); }

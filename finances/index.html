@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Finances</title>
+  <meta name="demo" content="{&quot;now&quot;: &quot;2026-12-02T09:00:00-08:00&quot;, &quot;home&quot;: &quot;/&quot;}">
+  <meta name="description" content="Demo of a personal budget dashboard, running on made-up data.">
+  <link rel="stylesheet" href="demo/demo.css">
+  <link rel="stylesheet" href="demo/demo-finances.css">
+  <script src="demo/writes.js"></script>
+  <script src="demo/demo.js"></script>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <!-- On a phone (./dashboard phone): Add to Home Screen gives it this icon and name, and opens it like an app -->
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="app.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Finances">
+  <meta name="theme-color" content="#f4f6f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111714" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/charts.css">
+  <link rel="stylesheet" href="css/views.css">
+  <link rel="stylesheet" href="css/panels.css">
+  <link rel="stylesheet" href="css/phone.css">
+  <script src="js/errors.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1 id="plan-name">Finances</h1>
+      <p class="muted small" id="sync-info">Loading…</p>
+      <p class="mode-note small" id="mode-note" hidden></p>
+      <p class="exclusion-note small" id="exclusion-note" hidden></p>
+    </div>
+    <div class="header-buttons">
+      <div class="segmented unit-toggle" id="unit-toggle" role="group" aria-label="Show amounts as">
+        <button type="button" data-display="money" aria-pressed="true" title="Show dollar amounts">$</button>
+        <button type="button" data-display="hours" aria-pressed="false" title="Show amounts as hours of your work">Hours</button>
+      </div>
+      <button id="alerts-btn" type="button" class="alerts-btn" aria-controls="alerts-drawer" aria-expanded="false">
+        Alerts <span id="alerts-badge" class="badge" hidden></span>
+      </button>
+      <button id="settings-btn" type="button" aria-controls="settings-drawer" aria-expanded="false">Settings</button>
+      <button id="sync-btn" type="button">Sync with YNAB</button>
+      <a href="#guide" class="phone-only guide-link">How it works</a>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Sections">
+    <a href="#overview" data-tab="overview">Overview</a>
+    <a href="#trends" data-tab="trends">Trends</a>
+    <a href="#category" data-tab="category">Categories</a>
+    <a href="#planner" data-tab="planner">Planner</a>
+    <a href="#transactions" data-tab="transactions">Transactions</a>
+    <a href="#guide" data-tab="guide" class="tab-guide">How it works</a>
+  </nav>
+
+  <main>
+    <div id="message" class="message" role="status" hidden></div>
+    <section id="critical" class="critical-bar" aria-label="Critical alerts" hidden></section>
+    <section id="empty" class="card" hidden>
+      <h2>No data yet</h2>
+      <p>Press <strong>Sync with YNAB</strong> to download your plan. It takes one request.</p>
+    </section>
+
+    <!-- ===================== Overview ===================== -->
+    <div id="view-overview" class="view" hidden>
+      <div id="attention" class="attention" hidden></div>
+
+      <!-- The month so far: a statement, a three-line ledger, and the pace chart. -->
+      <section class="month" id="pace" aria-labelledby="month-statement">
+        <div>
+          <p class="month-when" id="month-when"></p>
+          <h2 class="month-statement" id="month-statement"></h2>
+          <table class="statement">
+            <tbody>
+              <tr><th scope="row" data-hint="income_month" tabindex="0">Income</th><td class="num"><span id="t-income"></span></td></tr>
+              <tr><th scope="row" data-hint="spending_month" tabindex="0">Spending</th><td class="num"><span id="t-spending"></span></td></tr>
+              <tr class="total-row"><th scope="row" data-hint="left_month" tabindex="0">Left over so far</th><td class="num"><span id="t-left"></span></td></tr>
+            </tbody>
+          </table>
+          <p class="month-note" id="pace-subtitle"></p>
+        </div>
+        <div class="month-chart">
+          <div class="legend" id="pace-legend"></div>
+          <div class="chart" id="pace-chart"></div>
+        </div>
+      </section>
+
+      <section class="card" id="overhead">
+        <div class="card-head">
+          <div>
+            <h2 data-hint="overhead_chart" tabindex="0" id="overhead-title">Overhead</h2>
+            <p class="muted small" id="overhead-subtitle"></p>
+          </div>
+          <div class="legend wrap-legend" id="overhead-legend"></div>
+        </div>
+        <div class="chart" id="overhead-chart"></div>
+        <details>
+          <summary>What you're still paying off</summary>
+          <div class="table-wrap"><table id="overhead-table"></table></div>
+        </details>
+      </section>
+
+      <section class="tiles" aria-label="Balances">
+        <div class="tile" data-hint="networth" tabindex="0"><span class="label">Net worth</span><span class="value" id="t-networth"></span></div>
+        <div class="tile" data-hint="cash" tabindex="0"><span class="label">Cash</span><span class="value" id="t-cash"></span></div>
+        <div class="tile" data-hint="debt" tabindex="0"><span class="label">Debt</span><span class="value" id="t-debt"></span></div>
+        <div class="tile" data-hint="rta" tabindex="0"><span class="label">Ready to Assign</span><span class="value" id="t-rta"></span></div>
+        <div class="tile" data-hint="aom" tabindex="0"><span class="label">Age of money</span><span class="value" id="t-aom"></span></div>
+      </section>
+
+      <div class="grid-2">
+        <section class="card" id="insights-card">
+          <div class="card-head">
+            <h2>What stands out</h2>
+            <div class="refresh-box">
+              <span class="muted small" id="insights-updated"></span>
+              <button type="button" id="insights-refresh">Refresh</button>
+            </div>
+          </div>
+          <ul class="insights" id="insights"></ul>
+        </section>
+
+        <section class="card" id="suggestions-card">
+          <div class="card-head">
+            <div>
+              <h2>Worth considering</h2>
+              <p class="muted small">Worked out from your own numbers. Not financial advice.</p>
+            </div>
+            <div class="refresh-box">
+              <span class="muted small" id="suggestions-updated"></span>
+              <button type="button" id="suggestions-refresh">Refresh</button>
+            </div>
+          </div>
+          <ul class="suggestions" id="suggestions"></ul>
+          <p class="muted small" id="suggestions-pager"></p>
+        </section>
+      </div>
+
+      <section class="card" id="cashflow">
+        <div class="card-head">
+          <div>
+            <h2 data-hint="cashflow_chart" tabindex="0">Income and spending</h2>
+            <p class="muted small" id="cashflow-subtitle"></p>
+          </div>
+          <div class="legend wrap-legend">
+            <span><i class="swatch s1"></i>Income</span>
+            <span><i class="swatch s2"></i>Spending</span>
+            <span><i class="swatch ghost-swatch"></i>Where this month is heading</span>
+          </div>
+        </div>
+        <div class="chart" id="cashflow-chart"></div>
+        <details>
+          <summary>Show as a table, with investing</summary>
+          <div class="table-wrap"><table id="cashflow-table"></table></div>
+        </details>
+      </section>
+
+      <div class="grid-2">
+        <section class="card" id="networth">
+          <div class="card-head">
+            <div>
+              <h2 data-hint="networth_chart" tabindex="0">Net worth</h2>
+              <p class="muted small" id="networth-subtitle"></p>
+            </div>
+            <div class="head-controls">
+              <div class="segmented" id="networth-mode" role="group" aria-label="What to plot"></div>
+              <div class="segmented" id="networth-range" role="group" aria-label="Net worth range"></div>
+            </div>
+          </div>
+          <div class="chart" id="networth-chart"></div>
+          <p class="muted small" id="networth-note"></p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>Where it went</h2>
+              <p class="muted small" id="cat-subtitle"></p>
+            </div>
+            <div class="segmented" id="cat-months" role="group" aria-label="Time range">
+              <button type="button" data-months="1">This month</button>
+              <button type="button" data-months="3">3 mo</button>
+              <button type="button" data-months="6">6 mo</button>
+              <button type="button" data-months="12">12 mo</button>
+            </div>
+          </div>
+          <div class="chart" id="category-chart"></div>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <section class="card">
+          <div class="card-head"><h2>This month's budget</h2></div>
+          <div class="mini-stats">
+            <div data-hint="budget_assigned" tabindex="0"><span class="label">Assigned</span><span id="b-assigned"></span></div>
+            <div data-hint="budget_spent" tabindex="0"><span class="label">Spent</span><span id="b-spent"></span></div>
+            <div data-hint="budget_available" tabindex="0"><span class="label">Available</span><span id="b-available"></span></div>
+          </div>
+          <h3>Overspent</h3>
+          <div class="table-wrap"><table id="overspent-table"></table></div>
+          <h3>Goals still needing money</h3>
+          <div class="table-wrap"><table id="underfunded-table"></table></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2>Accounts</h2></div>
+          <div class="table-wrap"><table id="accounts-table"></table></div>
+          <h3>Scheduled in the next 30 days</h3>
+          <div class="table-wrap"><table id="upcoming-table"></table></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Recent transactions</h2>
+          <a href="#transactions" class="small">All transactions</a>
+        </div>
+        <div class="table-wrap"><table id="recent-table"></table></div>
+      </section>
+    </div>
+
+    <!-- The other tabs are built by js/views/*.js -->
+    <div id="view-trends" class="view" hidden></div>
+    <div id="view-category" class="view" hidden></div>
+    <div id="view-planner" class="view" hidden></div>
+    <div id="view-transactions" class="view" hidden></div>
+    <div id="view-guide" class="view" hidden></div>
+  </main>
+
+  <div id="drawer-backdrop" class="backdrop"></div>
+  <aside id="alerts-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="alerts-title" inert>
+    <div class="drawer-head">
+      <div>
+        <h2 id="alerts-title">Alerts</h2>
+        <p class="muted small">The data checks run every time the dashboard loads. Newest first.</p>
+      </div>
+      <button id="drawer-close" type="button" class="icon-btn" aria-label="Close alerts">Close</button>
+    </div>
+    <div class="drawer-tabs" id="alerts-tabs" role="tablist"></div>
+    <div class="drawer-body" id="alerts-list"></div>
+  </aside>
+
+  <aside id="settings-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="settings-title" inert>
+    <div class="drawer-head">
+      <div>
+        <h2 id="settings-title">Settings</h2>
+        <p class="muted small">Saved on this computer and used in every browser.</p>
+      </div>
+      <button id="settings-close" type="button" class="icon-btn" aria-label="Close settings">Close</button>
+    </div>
+    <div class="drawer-body" id="settings-body"></div>
+    <p class="muted small drawer-foot" id="api-usage"></p>
+  </aside>
+</body>
+</html>

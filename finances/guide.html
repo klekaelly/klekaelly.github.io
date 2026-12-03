@@ -1,0 +1,226 @@
+<!--
+  "How it works" guide, shown in the dashboard's How it works tab (#guide).
+  This file is plain HTML so it can also be read straight from the repo.
+  It is committed to git: keep it free of secrets, account numbers and dollar amounts.
+-->
+<section class="card guide-intro">
+  <h2 class="big">How this dashboard works</h2>
+  <p>What each part of the dashboard shows, how every number is calculated, and what the alerts mean.</p>
+  <nav class="guide-toc" id="guide-toc" aria-label="Guide contents"></nav>
+</section>
+
+<section class="card guide" id="g-overview">
+  <h2>1. The big picture</h2>
+  <pre class="diagram">YNAB API ──(1 request per sync)──▶ local SQLite cache ──▶ analysis (Python) ──▶ local JSON API ──▶ this dashboard
+             src/sync.py               data/ynab.sqlite3     src/definitions.py     api/routes.py      api/static/js/
+             src/ynab_client.py                              src/measures.py        api/server.py      api/static/css/
+                                                             src/analysis.py
+                                                             src/explore/           src/frames.py ──▶  notebooks/
+                                                             src/health.py</pre>
+  <ul>
+    <li><strong>Read-only.</strong> The app only ever sends <code>GET</code> requests to YNAB. It never changes anything in YNAB.</li>
+    <li><strong>The dashboard never talks to YNAB directly.</strong> Pages read from the local cache. Only a sync (button, auto-sync, or command line) contacts YNAB.</li>
+    <li><strong>No third-party Python packages.</strong> The app uses only Python's standard library (HTTP client, SQLite, web server), because this laptop has no <code>pip</code> and nothing needed installing. The notebook is the only part that needs extra packages.</li>
+    <li><strong>No external web libraries either.</strong> Charts are drawn by a small built-in library (<code>api/static/js/ui/charts.js</code>). Nothing loads from a CDN, so no financial data leaves the machine and it works offline after a sync. The two typefaces are files in <code>api/static/fonts/</code> for the same reason.</li>
+  </ul>
+</section>
+
+
+
+
+
+
+
+
+
+<section class="card guide" id="g-definitions">
+  <h2>2. How every number is calculated</h2>
+  <p>The rules live in <code>src/definitions.py</code>, the one file to edit when a rule changes. The core is the <code>lines</code> view (<code>LINES_CTE</code>): one row per transaction <em>line</em>. Split transactions are expanded into their parts so each line has one category, and every line gets a <code>kind</code>:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>kind</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><code>spending</code></td><td>Categorized activity in budget accounts (outflows, minus refunds).</td></tr>
+      <tr><td><code>income</code></td><td>Lines categorized to <em>Inflow: Ready to Assign</em>.</td></tr>
+      <tr><td><code>investing</code></td><td>New money into (or out of) investment accounts. Also carries <code>source</code> = you / payroll / employer and <code>invested</code> (+ in, − out).</td></tr>
+      <tr><td><code>transfer</code></td><td>Money moving between your own accounts (both sides), and tracking-side copies of contributions already counted on the budget side.</td></tr>
+      <tr><td><code>tracking</code></td><td>Everything else inside tracking accounts: buying/selling funds, market adjustments, dividends, interest, fees, ACAT moves.</td></tr>
+      <tr><td><code>starting_balance</code></td><td>"Starting Balance" entries created when an account is added to YNAB.</td></tr>
+      <tr><td><code>adjustment</code></td><td>Balance corrections ("Reconciliation Balance Adjustment", "Manual Balance Adjustment") categorized to Ready to Assign. Bookkeeping, not income.</td></tr>
+      <tr><td><code>other</code></td><td>Lines categorized to Credit Card Payments.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Income</h3>
+  <p>Money categorized to <em>Inflow: Ready to Assign</em> in budget accounts, <strong>excluding Starting Balance entries</strong> (adding an account isn't income) <strong>and balance corrections</strong> ("… Balance Adjustment" payees; one large reconciliation can make a month's income look far lower than it is). Peer-to-peer deposits and card rewards <em>are</em> income. This is take-home pay; paycheck deductions (401k, HSA) never reach it.</p>
+
+  <h3>Spending</h3>
+  <ul>
+    <li>Categorized outflows from budget accounts, shown as a positive number; refunds reduce it.</li>
+    <li>Transfers between your own accounts never count. Paying a credit card is a transfer.</li>
+    <li><strong>Credit Card Payments categories are excluded.</strong> Their activity mirrors purchases already counted in the real category; counting it would double card spending.</li>
+    <li>Categories are matched <em>by name</em>, not by YNAB's <code>internal</code> flag. YNAB marks real spending like <em>Credit Card Interest</em> and <em>Uncategorized</em> as internal, and those must count.</li>
+    <li>Investing is never spending (see below), even when it's paid from checking and given a category.</li>
+  </ul>
+
+  <h3>Invested</h3>
+  <p>New money going into your investment (tracking) accounts. Rules, in order:</p>
+  <ol>
+    <li><strong>From your budget (source: you):</strong> a YNAB transfer from a budget account into a tracking account, or anything categorized in a category group whose name starts with "Invest" (for example a Roth contribution paid straight from checking before the Roth account existed in YNAB).</li>
+    <li><strong>Deposits inside tracking accounts</strong> (positive amounts) whose payee:
+      <ul>
+        <li>contains "Contribution": <strong>payroll</strong>, or <strong>employer</strong> if it also contains "Employer";</li>
+        <li>starts with "Journal": <strong>payroll</strong>. These are HSA money moved in from an HSA administrator that isn't linked to YNAB;</li>
+        <li>starts with "Tfr ": <strong>you</strong>. A bank transfer landing directly in the account.</li>
+      </ul>
+      Patterns: <code>CONTRIBUTION_PAYEE</code>, <code>DEPOSIT_PAYEE</code>, <code>EMPLOYER_PAYEE</code> at the top of <code>src/definitions.py</code>. Matching is case-insensitive.
+    </li>
+    <li><strong>No double counting:</strong> a tracking-side deposit that matches a budget-side investment (same amount, within 7 days) is the same money and is labelled <code>transfer</code>. This actually happened once (a Roth contribution appeared as both the checking outflow and the brokerage deposit).</li>
+    <li><strong>Withdrawals:</strong> an outgoing "Tfr " from an investment account reduces invested (unless it matches a budget-account inflow, in which case it's a transfer).</li>
+    <li><strong>Not investing:</strong> buying or selling inside an account (stock and fund purchases inside the brokerage, Roth and HSA accounts), market changes ("Manual Balance Adjustment"), dividends, interest, fees, and ACAT moves. "TOA ACAT" rows in a brokerage account are leftover cash from moving an account between brokers, i.e. existing money rather than new savings.</li>
+  </ol>
+
+  <h3>Savings rate</h3>
+  <p class="formula">(take-home income − spending + payroll + employer contributions) ÷ (take-home income + payroll + employer contributions)</p>
+  <p>Paycheck deductions never reach take-home pay, so they're added to both sides. Money you invest from your budget is already inside "income − spending".</p>
+
+  <h3>Net worth</h3>
+  <ul>
+    <li>Today: the sum of all open account balances, including tracking accounts and debts.</li>
+    <li>History is rebuilt backwards month by month: today's balances minus each month's transactions. This is exact only because every account's transactions add up to its balance, which a data check now verifies on every load.</li>
+    <li>The chart is shaded only when its axis starts at $0 (always in Growth, sometimes in Total). Shading down to a higher floor would make changes look bigger than they are.</li>
+    <li><strong>The chart has two views.</strong> <em>Growth</em> (the default) plots the change in net worth since the first month shown with the starting balances of accounts added along the way taken out, so the line ends exactly at the "Up … since …" figure above it. <em>Total</em> plots every open account added together and circles the months an account was added. The <code>growth</code> value comes from the server (<code>src/explore/networth.py</code>).</li>
+    <li><strong>Accounts added to YNAB are not growth.</strong> Their Starting Balance is reported separately ("added accounts"), and the Total view marks those months with a circle. Several tracking accounts were added in May–June 2026, which once made a year of "growth" look roughly ten times bigger than it really was.</li>
+  </ul>
+
+  <h3>Budget figures</h3>
+  <p>Assigned, available, overspent and Ready to Assign are YNAB's own month numbers. Your own category named <strong>"Ready To Assign"</strong> (in Empty Targets, used to park each month's leftover money) is excluded from budget totals, overspending and the planner (<code>LEFTOVER_CATEGORY</code> / <code>BUDGET_CATEGORY</code> in <code>src/definitions.py</code>). The planner shows a note about it. YNAB's real <em>Inflow: Ready to Assign</em> is a different category and still counts as income.</p>
+
+  <h3>Feature-specific rules (<code>src/explore/</code>, one module per feature)</h3>
+  <ul>
+    <li><strong>Where the data starts</strong> (<code>data_start()</code> in <code>src/measures.py</code>): every monthly view, average, the planner and the suggestions start at the later of the plan's first month and the month of the <em>first budget-account transaction</em>. Your YNAB plan's months go back to Dec 2022, but budget accounts only start in June 2025. Counting the empty months as $0 once made "all history" average spending show $767/mo instead of about $2,200. Net worth history is separate and goes back to the first transaction of any account.</li>
+    <li><strong>Trends</strong>: monthly spending per category. "Trend" = average of the last 3 complete months vs the 3 before, shown only when the earlier average is at least $10 (avoids "+5000%" from tiny bases). The heatmap has six shades of one blue. Their boundaries are spaced by squares (1, 4, 9, 16 and 25 thirty-sixths of the biggest cell, rounded to tidy numbers) so one big category doesn't push everything else into the lightest shade, and a key above the table says what each shade means in money. "Shade against: Each row" scales every row to its own biggest month instead. The month in progress stands apart behind a dashed rule and is marked with an asterisk, so a part-month isn't read as a cheap month. Below the heatmap: money left over each month (red when you spent more than you earned, with the average as a dashed line), the savings rate (a heavy line for each month taken together with the two before it, <code>savings_rate_3mo</code>: money saved over the three months ÷ money earned over them, which is steadier than one month and more correct than averaging three percentages; a faint line for each month alone; a dashed line for the whole period), and what was invested each month by source. One table under them gives the exact figures.</li>
+    <li><strong>Planner</strong>: suggestions use YNAB's <em>category activity</em> (what you budget against, including investment categories), over the last 3/6/12 complete months: average, median ("typical"), last month or highest, optionally rounded up to $5. Unused hidden or internal categories are left out.</li>
+    <li><strong>Recurring charges</strong>: a payee with spending in at least 3 of the last ~6 months, at most ~1.5 charges per month, and amounts within about 25% of each other (coefficient of variation ≤ 0.25). A price change is flagged when the latest charge differs from the previous one by at least $0.50 and 3%.</li>
+    <li><strong>Spending pace</strong>: cumulative spending this month vs the <strong>median</strong> of the previous 3 months by the same day (median, so one unusual month doesn't define "typical"); projection = spent so far + (typical full month − typical by today). This is the top of the Overview: a one-sentence verdict (within $25 counts as "right on pace"), a three-line statement (income, spending, left over so far), and the chart, where a dotted line carries this month forward along the typical month's remaining shape (<code>projection</code>), so the usual late-month bills show up where they normally land. The same projection draws the dashed outline above this month's spending column in the Income and spending chart.</li>
+    <li><strong>Overhead</strong> (<code>src/explore/overhead.py</code>, on the Overview under the month): a daily figure that treats each purchase as a small debt paid off in equal daily slices, starting the day after you buy it. A purchase lasts <code>round(3 × √dollars)</code> days, at least one (<code>SPREAD_FACTOR</code>): $5 lasts 7 days, $100 lasts 30, $1,000 about 95, so a bigger purchase weighs more each day and also lasts longer, without one big purchase swamping everything. Overhead for a day = every slice due that day, added up.
+      <ul>
+        <li><strong>Bills</strong> are the payees the recurring-charges rule finds (below). Each charge is spread from the day after it until that payee's next charge (the latest one over 30 days, <code>BILL_DAYS</code>; a gap over 62 days counts as a pause and also gets 30), and drawn as their own line with the area under it shaded red, a steady floor under the purchases you choose day to day. A payee only counts as a bill while the recurring rule finds it, so an old bill that has stopped counts as a purchase.</li>
+        <li><strong>Refunds</strong> (money coming back into a spending category: a return, a resale, someone paying you back) pay down what's still owed in that same category, from the day after they arrive. First any purchase whose memo shares a word of four or more letters with the refund's memo (so "Sold the blue bike" finds "Blue gravel bike, size M"; words like sold, refund, venmo and paid don't count, <code>MEMO_STOPWORDS</code>), then the rest oldest first. Each purchase reached gets smaller remaining slices, or is cleared (under 50 cents left counts as cleared). Days already past don't change. Refund money beyond what's still owed in the category is dropped, never banked against future spending.</li>
+        <li><strong>Selling something or being paid back</strong> only counts if the money is categorized to the spending category, not to Ready to Assign (which makes it income everywhere on the dashboard). A Venmo or bank transfer that bundles several things (a resale plus a dinner paid back) should be split in YNAB, one part per category; the dashboard reads each part on its own. A split part without its own memo uses the transaction's memo.</li>
+        <li><strong>The chart</strong> shows the last 90 days and the next 60: the dotted line is what's left if you buy nothing more (bills stay at their usual monthly total ÷ 30), and the headline gives the day your purchases are paid off. The dashed line is your average daily take-home pay over the last 90 days (<code>INCOME_DAYS</code>): overhead above it means you're spending faster than you earn. "What you're still paying off" lists every purchase with slices left after today, biggest per day first, with what refunds have paid back.</li>
+        <li>Counts every spending line in your history (same rules and exclusions as Spending).</li>
+      </ul></li>
+    <li><strong>Insights</strong> (<code>src/explore/insights.py</code>): pace (if off by $25+), categories that jumped (≥ 30% and ≥ $50 above their 3-month average), savings rate, categories assigned at least $50 below their 6-month average, recurring total and price increases, real net-worth change. Regenerated from the local cache each time the Overview renders, and by its Refresh button. Refresh never contacts YNAB; use Sync for new data.</li>
+    <li><strong>Suggestions</strong> (<code>src/explore/suggestions.py</code>): ideas worked out from your numbers, highest priority first. The box shows 4; each Refresh regenerates them and moves to the next 4, wrapping around. Fully local; Refresh never contacts YNAB. The rules:
+      <ul>
+        <li><em>Cash cushion</em>: cash in checking/savings/cash accounts minus card balances, ÷ average monthly spending (last 6 complete months). Clearly below 3 months → how much to add; at the low end (3–3.5) → what reaching 4 months takes; above 6 → the excess that could be invested; otherwise "healthy".</li>
+        <li><em>Budget reality</em>: a category over its assignment in at least 60% of the last 6 months by ≥ $50/mo on average → assign a typical month (median), or set a firm cap. <em>Idle money</em>: a category with no goal holding ≥ $200 and ≥ 4 months of its own spending → put the extra to work. Investment groups and the leftover category are skipped.</li>
+        <li><em>Tax-advantaged room</em>: money into accounts whose names look like a Roth/IRA or a 401k/403b, this calendar year, vs <code>CONTRIBUTION_LIMITS</code>. For 401k only payroll contributions count (the employee limit). Caveats are included in the text: IRA contributions before mid-April may count for the previous tax year; a broken bank import.</li>
+        <li><em>HSA limit</em>: if an account looks like an HSA (by its name), the suggestion shows <strong>only this year's limit</strong>, with no "room left". When contributions land with an HSA administrator that isn't linked to YNAB, YNAB only sees later transfers, so it can't measure them. It tells you to check the tax-year total in the administrator's contribution history, to set the payroll election to the limit minus the employer's money, and that the limit is prorated for partial-year eligibility unless you use the last-month rule. Proration isn't built in; the text only mentions it.</li>
+        <li><em>Fees &amp; interest</em>: card interest (categories named "interest") and fees over 12 months, found by <strong>payee name</strong> ("fee", "overdraft", "late payment"…), not by your own "Fees" category, which groups other things. Each kind of fee found (paper statement, foreign transaction, membership/annual, late/overdraft, ATM) adds a matching tip.</li>
+        <li><em>Subscriptions</em>: the recurring charges by name as a yearly review list. <em>Ready to Assign</em> ≥ $50 → give it a job. <em>Savings rate</em> below 10% → how much more per month reaches it.</li>
+      </ul>
+      <strong>Update <code>CONTRIBUTION_LIMITS</code> every year</strong> (at the top of <code>src/explore/suggestions.py</code>) with the IRS's new IRA, 401k and HSA limits, usually announced in the fall. A year that's missing is simply skipped, never guessed. The 2025 and 2026 values are in place.</li>
+    <li><strong>Transactions explorer</strong>: filters work on split parts; "Group by" sums amounts per payee/category/month/account.</li>
+  </ul>
+
+  <h3>Tags (YNAB flags)</h3>
+  <ul>
+    <li>YNAB lets you name each flag color once for the whole plan (shown there as a tag, e.g. a blue flag named "Work Lunch"). The plan export only has the color, so the names live in a lookup in the database (<code>meta</code> key <code>flag_names</code>, color → name).</li>
+    <li>The lookup is filled by <code>learn_flag_names()</code> in <code>src/sync.py</code>: after a sync, if any flag color in your transactions isn't in it yet, one request to <code>GET /plans/{plan_id}/transactions</code> (from that color's most recent use) reads the names. A color you haven't named in YNAB is asked about again after a day. Renaming a tag YNAB already knows isn't picked up on its own: delete <code>flag_names</code> from <code>meta</code> to relearn every name on the next sync.</li>
+    <li>Every transaction line carries <code>tag</code> (<code>LINES_CTE</code> in <code>src/definitions.py</code>): the name, or "Blue flag" until the name is known. A split transaction's tag applies to all its lines.</li>
+    <li><strong>Where tags show:</strong> Transactions has a Tag filter (including "No tag"), Group by Tag, and a chip on each tagged row that filters to that tag. Trends' heatmap has a Tags view (Show: Tags): each tag's spending per month across every category it was used in; untagged spending isn't a row, but the money charts below still count all spending (<code>level="tag"</code> in <code>src/explore/trends.py</code>). A category's page stacks its tagged spending on the rest of each month's column, and the subtitle names any tag that is at least 1% of the range (<code>tags</code> in <code>category_detail()</code>).</li>
+    <li><strong>Colors:</strong> a tag keeps one color everywhere, picked by its place in the list of tags sorted by name (<code>tagClass()</code> in <code>js/ui/components.js</code>: the 2nd to 7th series colors; the 1st is spending without a tag).</li>
+  </ul>
+
+  <h3>Imports waiting to be matched</h3>
+  <p>When your bank import brings in a transaction you had already entered (or a transfer YNAB created), YNAB proposes a match and waits for you to approve it. Until you do, YNAB's export contains both halves, but its account balance counts the money once. The dashboard does the same: after every sync, <code>set_aside_pending_matches()</code> in <code>src/sync.py</code> moves the duplicate half into the <code>pending_matches</code> table, so it isn't counted as spending (it used to show up as "Uncategorized") and the account still adds up to YNAB's balance.</p>
+  <ul>
+    <li><strong>Which half is set aside</strong> (<code>PENDING_MATCH_IDS</code>): of two linked transactions in the same account for the same amount, the unapproved one when the other is approved; otherwise the imported one; otherwise the one with the later id. Because the two are for the same amount in the same account, the balance is right whichever is chosen; the rule only decides whose category is kept (yours).</li>
+    <li><strong>What happens next:</strong> approve the match in YNAB and the imported half goes away (on the next sync if YNAB reports it, otherwise at the next full download); reject it and both become ordinary transactions. Every delta sync first puts earlier pending halves back, applies YNAB's changes, then sets aside whatever is still pending.</li>
+    <li>The Overview says how many are waiting ("N bank imports are waiting to be matched in YNAB").</li>
+  </ul>
+
+  <h3>How the charts are drawn</h3>
+  <p>All charts come from <code>js/ui/charts.js</code> and take their colors from CSS classes, so a chart never sets a color itself.</p>
+  <ul>
+    <li><strong>One job per color.</strong> Blue is the main measure (income, spent, left over), orange is spending beside income, green / yellow / pink are the three investing sources, and red is reserved for "below zero" and problems. The planner's group colors are <code>--c1</code>…<code>--c8</code> in a fixed order, with gray for "Other groups". The palette was checked for colorblind separation against both the light and the dark page color; if you change a chart color or the page color, check again.</li>
+    <li><strong>Assigned is a short black bar across each column</strong> (Categories tab), not a line joining the months: each month's plan is its own number, and a column poking above its bar is a month the plan fell short.</li>
+    <li><strong>A month in progress is never drawn like a finished one:</strong> an asterisk on its label, a dashed outline for where spending is heading, a column set apart in the heatmap.</li>
+    <li><strong>Reference lines</strong> (averages, the whole-period savings rate) are dashed and their value is in the legend, not written on the line where it would cover the latest data.</li>
+    <li><strong>Lines that end are labelled where they end</strong> (the pace chart) on screens wide enough; the legend is always there too.</li>
+    <li><strong>Every chart has exact numbers a hover away, and a table where color carries meaning:</strong> "Show as a table" under Income and spending and under the Trends money charts.</li>
+  </ul>
+
+  <h3>The look</h3>
+  <p>The dashboard is styled as a paper ledger: pale green-gray paper, blue-black ink, red ink for negatives, and the accountant's convention for a total (a single rule above, a double rule below: the month statement, table totals). Sections sit straight on the page under an ink rule instead of each living in a box, so the only boxed things are the ones you can type into or that need attention. Two bundled typefaces (open licence, files and licences in <code>api/static/fonts/</code>): <strong>Besley</strong>, a Clarendon of the kind old ledgers and bank paper were set in, for headlines and big figures; <strong>Archivo</strong> for everything else, chosen because its numerals line up in columns. Tokens are in <code>css/theme.css</code>. There are no icons or emoji: buttons say what they do, and the marks beside insights and alerts are plain shapes (round = good, diamond = heads-up, ring = for your information, square = critical), always next to words.</p>
+
+  <h3>Sorting tables</h3>
+  <p>Click any column header to sort by it; click again to reverse. Numbers start biggest-first, dates newest-first, text A→Z, and an arrow shows the current order. Cells sort by their real value (a <code>data-sort</code> attribute), so hours mode ("45 min" vs "2.1 h") and formatted dates sort correctly. The Planner sorts <em>within</em> each group. The chosen order is remembered while the dashboard is open (for example when changing the heatmap's range). The <strong>Transactions list is paged</strong> (50 at a time), so its headers sort the whole result on the server and keep the Sort dropdown in step; its grouped view sorts in the browser. Code: <code>js/ui/sort.js</code>; pass a sort key to <code>fillTable()</code> (or call <code>makeSortable()</code>) to make a new table sortable.</p>
+
+  <h3>Leaving transactions out of charts</h3>
+  <p>On the Transactions tab, every row has an <strong>In charts</strong> checkbox. Uncheck it to leave that transaction (all of it, every split part) out of charts and averages, for example a big one-off purchase that skews a category. Check it again to bring it back. Choices are saved in the local database (<code>excluded_transactions</code>) and survive restarts and full resyncs. While any are left out, a note under the header on every page says how many and how much, with <strong>Review</strong> (lists them: <em>In charts → Left out of charts</em>) and <strong>Include all</strong>.</p>
+  <ul>
+    <li><strong>Left out of:</strong> income, spending and investing everywhere (the month statement, Income and spending, Trends, Categories, spending pace, overhead, recurring charges, insights, suggestions), and the planner's and budget suggestions' averages (YNAB's activity minus the excluded amounts; <code>excluded_activity()</code> in <code>src/measures.py</code>).</li>
+    <li><strong>Not affected:</strong> account balances and net worth (the money really moved), YNAB's own budget figures (Assigned, Available, Ready to Assign, the This month's budget section), and the data checks, which compare <em>all</em> transactions with YNAB so an exclusion never looks like a sync problem. The Transactions list shows everything, with excluded rows struck through.</li>
+    <li>How: <code>LINES_CTE</code> provides two views. <code>all_lines</code> has every line with an <code>excluded</code> flag; <code>lines</code> is the same without excluded ones. Charts use <code>lines</code>; the data checks and the Transactions list use <code>all_lines</code>. Code: <code>src/exclusions.py</code>; endpoint <code>POST /api/exclusions</code>.</li>
+    <li>Hover hints say which numbers follow your choices and which are YNAB's own figures, whenever anything is left out.</li>
+  </ul>
+
+  <h3>Hover hints</h3>
+  <p>Numbers with a dotted underline on their label (summary figures, the budget figures, transaction totals, calculated column headers) and <strong>chart titles</strong> with a dotted underline explain themselves: hover for about a third of a second (or Tab onto them) and a short hint says what's included and where the number comes from; it disappears when you move away or press Escape. All the wording lives in <code>api/static/js/ui/hint-text.js</code>, keyed by name; chart titles carry the method ("what counts, what doesn't") so the line under a title can say what the chart <em>shows</em> instead of how it's built; an element opts in with <code>data-hint="key"</code> (or <code>hint: "key"</code> in <code>tile()</code>, a table header's third value, or a heatmap column's <code>hint</code>). Money hints automatically mention the conversion in hours mode. The smoke test fails if a number points at a hint that has no wording, or if hovering stops working. <strong>When a rule changes, update its hint too.</strong></p>
+  <p>The hints also explain one easy-to-miss difference: <em>Spending</em> in the month statement follows the dashboard's spending rules and leaves investing out, while <em>Spent</em> under This month's budget is YNAB's own category activity and includes money moved into investment categories, so it can be higher.</p>
+
+  <h3>Hours of your time (display setting)</h3>
+  <p>The <strong>$ | Hours</strong> toggle in the header (and Settings) switches every amount on every page between dollars and <em>hours of your work</em>. It's a change of perspective only: no stored data or calculation changes.</p>
+  <ul>
+    <li><strong>Value of an hour</strong> = hourly pay × take-home share. Both are set in Settings (defaults: your hourly rate, 100%). At 100% an hour is your gross rate. Setting the take-home share to what you actually keep after taxes and deductions makes "this cost 4 hours" literally true for spending.</li>
+    <li><strong>Format</strong>: under an hour → minutes ("45 min"); under 10 hours → one decimal ("4.5 h"); otherwise whole hours ("1,234 h"); chart axes compact ("2K h"; in dollars, whole dollars under $1,000 and "$1.9K" above) and choose round numbers in hours.</li>
+    <li><strong>Work-time labels</strong>: in hours mode, tiles and transaction totals also show "≈ 2.4 work-years", "≈ 8.4 work-weeks" or "≈ 1.2 workdays" (largest unit that fits; nothing under one workday). Based on <strong>Hours in a work week</strong> in Settings (default 40): a workday is a fifth of it, a work-year is 52 weeks (2,080 h at 40). Code: <code>workLabel()</code> in <code>js/core/format.js</code>, <code>setAmount()</code> in <code>js/ui/components.js</code>.</li>
+    <li><strong>What converts</strong>: tiles, charts, tooltips, tables, and the planner and transaction amount inputs (typed in hours in hours mode, stored in dollars, so URLs and saved plans don't change). In hours mode the planner rounds suggestions up to ½ hour instead of $5. Percentages, counts and days never convert.</li>
+    <li><strong>Server-written sentences</strong> (insights, alerts) never contain "$" amounts. They use tokens like <code>[[money:12.34]]</code> (cents) or <code>[[money0:12.34]]</code> (whole units) from <code>money_token()</code> in <code>src/units.py</code>, and the dashboard renders them in the current unit. A test fails if a raw "$" amount sneaks into generated text, so <strong>use <code>money_token()</code> for any new insight or alert amount</strong>.</li>
+    <li>Settings (display, hourly pay, take-home share, hours in a work week) live in the database (<code>meta</code> key <code>settings</code>; code in <code>src/settings.py</code>, validated; endpoints <code>GET</code>/<code>POST /api/settings</code>). The same setting applies in every browser. The planner's typed amounts are still per-browser.</li>
+  </ul>
+  <p><strong>Known simplifications</strong> (accepted on purpose, since this is a perspective tool, not accounting):</p>
+  <ul>
+        <li><strong>Every month uses today's rate.</strong> After a raise, past spending shows as fewer hours than it took at the time. Answering "what would this cost me now?" is the intended reading. A rate history with effective dates would fix it if that ever matters.</li>
+  </ul>
+</section>
+
+<section class="card guide" id="g-alerts">
+  <h2>3. Alerts</h2>
+  <p>Code: <code>src/health.py</code>. Checks run every time the dashboard asks for alerts (each page load). Results go into the <code>alerts</code> table: new problems get <code>first_seen</code>; ongoing ones update <code>last_seen</code>; anything no longer detected gets <code>resolved_at</code>; a resolved problem that comes back starts a new occurrence (undismissed). Dismissing sets <code>dismissed_at</code> and lasts while the problem lasts. Only <strong>critical</strong> alerts appear at the top of every page, one red line each with a "What to do" link; the explanation and every other alert are in the Alerts panel.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Severity</th><th>Check</th><th>Tuning constant</th></tr></thead>
+    <tbody>
+      <tr><td>Critical</td><td>YNAB rejected the token (401)</td><td>—</td></tr>
+      <tr><td>Critical / warn</td><td>Sync failing: warning after one failed attempt, critical after 24 h without a successful sync</td><td><code>SYNC_FAILING_CRITICAL_HOURS</code></td></tr>
+      <tr><td>Critical</td><td>An account's transactions don't add up to the balance YNAB reports (net worth history would be wrong). Imports waiting to be matched no longer cause this (section 6). If it appears, sync: the sync after a mismatch is automatically a full download (section 4), which normally clears it</td><td>—</td></tr>
+      <tr><td>Critical</td><td>Split transactions' parts don't add up (category totals would be off)</td><td>—</td></tr>
+      <tr><td>Warn</td><td>A category's monthly total doesn't match YNAB's own activity (Credit Card Payments excepted by design: YNAB's bookkeeping)</td><td>—</td></tr>
+      <tr><td>Warn</td><td>A transfer is missing its other side</td><td>—</td></tr>
+      <tr><td>Critical</td><td>Ready to Assign negative this month</td><td>—</td></tr>
+      <tr><td>Critical</td><td>Checking, savings or cash account below zero (credit cards excluded)</td><td><code>CASH_TYPES</code></td></tr>
+      <tr><td>Critical / warn</td><td>Bank import broken: critical for budget accounts, warning for tracking accounts</td><td>—</td></tr>
+      <tr><td>Warn</td><td>Silent account: 5+ transactions in the prior 60 days, none in 21 days</td><td><code>QUIET_ACCOUNT_DAYS</code>, <code>QUIET_ACCOUNT_MIN_PRIOR</code></td></tr>
+      <tr><td>Warn</td><td>Contribution stream stopped: 3+ payroll/employer deposits in 180 days, now quiet for 2.5× the usual gap (at least 21 days)</td><td><code>STREAM_*</code></td></tr>
+      <tr><td>Warn</td><td>Uncategorized spending in the last 90 days</td><td><code>UNCATEGORIZED_DAYS</code></td></tr>
+      <tr><td>Warn</td><td>Syncing paused by the 429 cooldown</td><td>—</td></tr>
+      <tr><td>Info</td><td>A new payee deposited ≥ $20 into an investment account without matching a contribution rule (dividends, interest, adjustments, ACAT ignored)</td><td><code>NEW_PAYEE_*</code>, <code>NOT_CONTRIBUTIONS</code></td></tr>
+      <tr><td>Info</td><td>Possible duplicate: same account, payee and amount (≥ $20) within 3 days</td><td><code>DUPLICATE_*</code></td></tr>
+    </tbody>
+  </table></div>
+  <p>The two contribution checks exist because investing is recognized by payee <em>name</em>: if a brokerage, HSA administrator or payroll renames a payee, these are how you'd find out.</p>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+

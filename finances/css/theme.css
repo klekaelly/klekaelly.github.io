@@ -1,0 +1,87 @@
+/* Typefaces and color tokens for light and dark mode. Everything else uses these variables.
+
+   The look is a paper ledger: pale green-gray paper, blue-black ink, red ink for negatives,
+   a single rule above a total and a double rule below it. Sections sit straight on the paper,
+   separated by ink rules, instead of each living in its own box. */
+
+/* Both typefaces are bundled (fonts/), so the page never calls out to a font service.
+   Besley: a Clarendon, the face of old ledgers and bank paper; headlines and big figures.
+   Archivo: a compact grotesque with properly aligned table numerals; everything else. */
+@font-face {
+  font-family: "Besley"; src: url("../fonts/besley.woff2") format("woff2");
+  font-weight: 400 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Archivo"; src: url("../fonts/archivo.woff2") format("woff2");
+  font-weight: 400 700; font-style: normal; font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --display: "Besley", "Bitstream Charter", Georgia, serif;
+  --text-face: "Archivo", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+
+  --paper: #f4f6f0;          /* the page, and the surface charts are drawn on */
+  --raised: #fbfcf9;         /* inputs, tooltips, side panels */
+  --ink: #1b2430;
+  --ink-2: #48525e;
+  --ink-3: #626c78;          /* quietest text that still passes contrast */
+  --hairline: #cdd5c8;
+  --hairline-soft: #dde3d8;  /* row lines inside tables */
+  --field-border: #7f8a80;
+  --wash: rgba(27, 36, 48, 0.05);
+  --link: #1d4e9e;
+
+  /* status: always paired with a word or a mark, never color alone */
+  --good: #17692d;
+  --critical: #b3261e;
+  --warn: #8a5200;
+  --warn-mark: #c77700;
+  --critical-wash: #f6e4e0;
+  --warn-wash: #f6ecd2;
+
+  /* chart series (checked with the palette validator against --paper) */
+  --grid: #dfe5da;
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --c1: #2a78d6; --c2: #eb6834; --c3: #1baf7a; --c4: #eda100;
+  --c5: #e87ba4; --c6: #008300; --c7: #6250d6; --c8: #8a8984;
+  /* heatmap: one hue, six steps, light = little, dark = a lot */
+  --seq-1: #cde2fb; --seq-2: #9ec5f4; --seq-3: #6da7ec; --seq-4: #3987e5; --seq-5: #256abf; --seq-6: #0d366b;
+  --zero-cell: #e9ede4;
+  --bills-wash: color-mix(in srgb, var(--critical) 24%, var(--paper));   /* overhead chart: area under bills */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #111714;
+    --raised: #1a221d;
+    --ink: #e7ece4;
+    --ink-2: #b9c2b6;
+    --ink-3: #909a8f;
+    --hairline: #2f3a33;
+    --hairline-soft: #232c27;
+    --field-border: #6b776e;
+    --wash: rgba(231, 236, 228, 0.06);
+    --link: #8fb4f0;
+
+    --good: #5cc777;
+    --critical: #f0837a;
+    --warn: #e0a84a;
+    --warn-mark: #e0a84a;
+    --critical-wash: #33191a;
+    --warn-wash: #2e2610;
+
+    --grid: #232c27;
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --c1: #3987e5; --c2: #d95926; --c3: #199e70; --c4: #c98500;
+    --c5: #d55181; --c6: #008300; --c7: #9085e9; --c8: #6f6e69;
+    --seq-1: #123a70; --seq-2: #1c5cab; --seq-3: #2a78d6; --seq-4: #5598e7; --seq-5: #86b6ef; --seq-6: #b7d3f6;
+    --zero-cell: #1b231e;
+    --bills-wash: color-mix(in srgb, var(--critical) 42%, var(--paper));
+  }
+}

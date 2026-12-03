@@ -1,0 +1,121 @@
+/* Page layout and the basic pieces: masthead, buttons, sections, figures, tables, tooltip. */
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 14px/1.45 var(--text-face);
+  font-variant-numeric: tabular-nums;
+  padding-inline: 20px;
+}
+h1, h2, h3, p { margin: 0; }
+h1 { font: 600 21px/1.15 var(--display); letter-spacing: -0.005em; }
+h2 { font: 600 17px/1.25 var(--display); }
+h3 { font: 600 13px/1.3 var(--text-face); color: var(--ink-2); margin: 18px 0 6px; }
+a { color: var(--link); text-underline-offset: 2px; }
+.muted { color: var(--ink-3); }
+.small { font-size: 12.5px; }
+
+/* ---------- masthead ---------- */
+.topbar {
+  max-width: 1180px; margin: 0 auto; padding-block: 22px 12px;
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap;
+}
+.header-buttons { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+button {
+  font: inherit; cursor: pointer; border-radius: 3px; border: 1px solid var(--ink);
+  background: transparent; color: var(--ink); padding: 5px 12px;
+}
+button:hover { background: var(--wash); }
+button:disabled { opacity: 0.5; cursor: default; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+#sync-btn { background: var(--ink); color: var(--paper); font-weight: 600; }
+#sync-btn:hover { background: var(--ink-2); }
+
+main { max-width: 1180px; margin: 0 auto; padding-bottom: 56px; display: grid; gap: 20px; }
+
+/* ---------- sections ----------
+   A section is a stretch of the page under an ink rule, not a box. */
+.card { border-top: 1px solid var(--ink); padding-top: 12px; min-width: 0; }
+.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 10px; }
+.card-head p { max-width: 68ch; margin-top: 2px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 28px 44px; }
+
+.message { padding: 9px 12px; border-left: 3px solid var(--ink); background: var(--wash); }
+.message.error { border-left-color: var(--critical); background: var(--critical-wash); }
+.attention { display: flex; flex-wrap: wrap; gap: 4px 28px; color: var(--ink-2); }
+.attention > * { display: inline-flex; align-items: baseline; gap: 8px; color: inherit; }
+.attention > *::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--warn-mark); flex: none; transform: translateY(-1px); }
+
+/* ---------- figures: a row of labelled numbers on one rule ---------- */
+.tiles {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px 32px;
+  border-top: 1px solid var(--ink); padding-top: 12px;
+}
+.tile { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.tile .label, .mini-stats .label { color: var(--ink-2); font-size: 12.5px; }
+.tile .value { font: 500 24px/1.1 var(--display); font-variant-numeric: tabular-nums lining-nums; overflow-wrap: anywhere; }
+
+.mini-stats { display: flex; gap: 32px; flex-wrap: wrap; margin-bottom: 4px; }
+.mini-stats > div { display: flex; flex-direction: column; gap: 2px; }
+.mini-stats span:last-child { font: 500 19px/1.15 var(--display); }
+
+/* ---------- legends, swatches, segmented switches ---------- */
+.legend { display: flex; gap: 14px; color: var(--ink-2); font-size: 12.5px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex: none; }
+.swatch.s1 { background: var(--series-1); }
+.swatch.s2 { background: var(--series-2); }
+
+.segmented { display: inline-flex; border: 1px solid var(--ink); border-radius: 3px; overflow: hidden; }
+.segmented button { border: 0; border-radius: 0; padding: 3px 10px; font-size: 12.5px; }
+.segmented button + button { border-left: 1px solid var(--ink); }
+.segmented button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.segmented button:focus-visible { outline-offset: -3px; }
+
+/* ---------- charts (shared) ---------- */
+.chart { width: 100%; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { fill: var(--ink-3); font: 11px var(--text-face); font-variant-numeric: tabular-nums; }
+.chart .bar-label, .chart .end-label { fill: var(--ink-2); }
+.chart .grid { stroke: var(--grid); stroke-width: 1; }
+.chart .baseline { stroke: var(--ink-3); stroke-width: 1; }
+.chart .s1 { fill: var(--series-1); }
+.chart .s2 { fill: var(--series-2); }
+.chart .hit { fill: transparent; }
+.chart .hit:hover { fill: var(--wash); }
+.empty-note { color: var(--ink-3); padding: 10px 0; }
+
+/* ---------- tables: ledger lines ---------- */
+details { margin-top: 8px; }
+summary { cursor: pointer; color: var(--ink-2); font-size: 12.5px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--hairline-soft); white-space: nowrap; }
+th:last-child, td:last-child { padding-right: 0; }
+thead th { color: var(--ink-2); font-weight: 600; font-size: 12.5px; border-bottom: 1px solid var(--ink); vertical-align: bottom; }
+td.num, th.num { text-align: right; padding-left: 10px; }
+td.num + td:not(.num), th.num + th:not(.num) { padding-left: 16px; }  /* air between a figure and the words after it */
+td.wrap { white-space: normal; min-width: 120px; }
+/* a total: single rule above, double rule below, as on paper */
+.total-row > * { border-top: 1px solid var(--ink); border-bottom: 3px double var(--ink); font-weight: 600; }
+.neg { color: var(--critical); }
+.pos { color: var(--good); }
+.tag { font-size: 11.5px; color: var(--ink-2); border: 1px solid var(--hairline); border-radius: 2px; padding: 0 4px; margin-left: 6px; white-space: nowrap; }
+/* a YNAB tag on a transaction: a chip you can click to see every transaction with it */
+button.tag { font: inherit; font-size: 11.5px; background: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+button.tag:hover { border-color: var(--ink-2); color: var(--ink); }
+button.tag .swatch { width: 7px; height: 7px; }
+
+.tooltip {
+  position: fixed; pointer-events: none; z-index: 10; min-width: 150px;
+  background: var(--raised); color: var(--ink); border: 1px solid var(--ink);
+  border-radius: 3px; padding: 7px 10px; font-size: 12.5px;
+}
+.tooltip .row { display: flex; align-items: center; gap: 14px; justify-content: space-between; }
+.tooltip .row span:first-child { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); }
+.tooltip .row b { font-weight: 600; }
+.tooltip strong { display: block; margin-bottom: 4px; }

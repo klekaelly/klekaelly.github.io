@@ -1,0 +1,4 @@
+/* Bikes demo only: the page is a full-screen grid of scrolling panes, so they get room at the bottom and the
+   corner demo note never covers their last lines. */
+.pane { padding-bottom: 104px; }
+@media (max-width: 760px) { .pane { padding-bottom: 22px; } }

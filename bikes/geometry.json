@@ -1,0 +1,2893 @@
+{
+ "about": "Public demo copy: only models whose geometry comes from the maker's own published chart. Lengths mm, angles degrees; 'derived' lists fields computed rather than read from the chart.",
+ "models": [
+  {
+   "id": "cannondale-supersix-evo",
+   "brand": "Cannondale",
+   "model": "SuperSix EVO",
+   "year": 2024,
+   "category": "race",
+   "source": "cannondale.com SuperSix EVO Carbon Disc Rival AXS geometry chart (read 2026-11-17)",
+   "source_url": "https://www.cannondale.com/",
+   "read": "2026-11-17",
+   "wheel": {
+    "size": "700c",
+    "tire_mm": 25
+   },
+   "sizes": [
+    "44",
+    "48",
+    "51",
+    "54",
+    "56",
+    "58",
+    "60",
+    "62"
+   ],
+   "geometry": {
+    "stack": [
+     504,
+     519,
+     534,
+     554,
+     574,
+     594,
+     614,
+     634
+    ],
+    "reach": [
+     370,
+     374,
+     378,
+     384,
+     390,
+     395,
+     400,
+     406
+    ],
+    "head_tube": [
+     99,
+     114,
+     130,
+     153,
+     164,
+     188,
+     209,
+     230
+    ],
+    "head_tube_angle": [
+     70.9,
+     71.2,
+     71.2,
+     71.2,
+     73.0,
+     73.0,
+     73.0,
+     73.0
+    ],
+    "seat_tube_angle": [
+     74.3,
+     74.3,
+     74.3,
+     73.7,
+     73.3,
+     72.9,
+     72.5,
+     72.1
+    ],
+    "chainstay": [
+     408,
+     408,
+     408,
+     408,
+     408,
+     408,
+     408,
+     408
+    ],
+    "bb_drop": [
+     74,
+     74,
+     74,
+     72,
+     72,
+     69,
+     69,
+     69
+    ],
+    "fork_rake": [
+     55,
+     55,
+     55,
+     55,
+     45,
+     45,
+     45,
+     45
+    ],
+    "wheelbase": [
+     979,
+     985,
+     994,
+     1008,
+     992,
+     1005,
+     1016,
+     1028
+    ],
+    "front_center": [
+     582,
+     588,
+     597,
+     611,
+     595,
+     607,
+     618,
+     630
+    ],
+    "bb_height": [
+     268,
+     268,
+     268,
+     271,
+     271,
+     273,
+     273,
+     273
+    ],
+    "trail": [
+     60,
+     58,
+     58,
+     58,
+     58,
+     58,
+     58,
+     58
+    ],
+    "top_tube_horiz": [
+     512,
+     520,
+     528,
+     546,
+     562,
+     578,
+     594,
+     611
+    ],
+    "seat_tube": [
+     400,
+     438,
+     477,
+     515,
+     536,
+     558,
+     579,
+     600
+    ],
+    "standover": [
+     698,
+     726,
+     756,
+     788,
+     808,
+     831,
+     850,
+     870
+    ]
+   },
+   "derived": []
+  },
+  {
+   "id": "canyon-aeroad-cfr",
+   "brand": "Canyon",
+   "model": "Aeroad CFR",
+   "year": 2026,
+   "category": "aero",
+   "source": "canyon.com Geometry & dimensions PDF page, Aeroad CFR AXS",
+   "source_url": "https://www.canyon.com/en-us/productpdf/geometry/?pid=4478",
+   "read": "2026-11-18",
+   "wheel": {
+    "size": "700c",
+    "tire_mm": 28
+   },
+   "sizes": [
+    "2XS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "notes": "Tire: stock Continental GP 5000 S TR 28 mm (rear; front is Continental Aero 111). Canyon does not publish fork offset, so fork_rake is solved from the published wheelbase, stack, reach, chainstay, BB drop and head angle (so the wheelbase check is circular; trail is derived from it). \"Bottom Bracket Offset\" in the chart is the BB drop.",
+   "geometry": {
+    "stack": [
+     498,
+     520,
+     539,
+     560,
+     580,
+     606,
+     624
+    ],
+    "reach": [
+     372,
+     378,
+     390,
+     393,
+     401,
+     419,
+     429
+    ],
+    "head_tube": [
+     88,
+     107,
+     121,
+     142,
+     162,
+     188,
+     206
+    ],
+    "head_tube_angle": [
+     70,
+     71.2,
+     72.8,
+     73.25,
+     73.3,
+     73.5,
+     73.8
+    ],
+    "seat_tube_angle": [
+     73.5,
+     73.5,
+     73.5,
+     73.5,
+     73.5,
+     73.5,
+     73.5
+    ],
+    "chainstay": [
+     410,
+     410,
+     410,
+     410,
+     413,
+     415,
+     415
+    ],
+    "bb_drop": [
+     70,
+     70,
+     70,
+     70,
+     70,
+     70,
+     70
+    ],
+    "fork_rake": [
+     40.6,
+     41.5,
+     40.9,
+     41.7,
+     40.2,
+     40.4,
+     41.3
+    ],
+    "wheelbase": [
+     975,
+     979,
+     982,
+     988,
+     1003,
+     1029,
+     1042
+    ],
+    "front_center": [
+     575,
+     579,
+     582,
+     588,
+     600,
+     624,
+     637
+    ],
+    "bb_height": [
+     269,
+     269,
+     269,
+     269,
+     269,
+     269,
+     269
+    ],
+    "trail": [
+     80,
+     72,
+     62,
+     58,
+     60,
+     58,
+     55
+    ],
+    "top_tube_horiz": [
+     512,
+     528,
+     549,
+     559,
+     572,
+     598,
+     613
+    ],
+    "seat_tube": [
+     432,
+     462,
+     492,
+     522,
+     552,
+     582,
+     612
+    ],
+    "standover": [
+     732,
+     758,
+     782,
+     807,
+     831,
+     858,
+     882
+    ]
+   },
+   "derived": [
+    "bb_height",
+    "front_center",
+    "trail"
+   ]
+  },
+  {
+   "id": "canyon-endurace-cf-slx",
+   "brand": "Canyon",
+   "model": "Endurace CF SLX",
+   "year": 2026,
+   "category": "endurance",
+   "source": "canyon.com Geometry & dimensions PDF page, Endurace CF SLX 7 AXS",
+   "source_url": "https://www.canyon.com/en-us/productpdf/geometry/?pid=3087",
+   "read": "2026-11-18",
+   "wheel": {
+    "size": "700c",
+    "tire_mm": 32
+   },
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "notes": "Sizes 3XS and 2XS omitted: they ship 27.5in wheels. Tire: stock Continental GP 5000 S TR 32 mm. Canyon does not publish fork offset, so fork_rake is solved from the published wheelbase, stack, reach, chainstay, BB drop and head angle (so the wheelbase check is circular; trail is derived from it). \"Bottom Bracket Offset\" in the chart is the BB drop.",
+   "geometry": {
+    "stack": [
+     548,
+     568,
+     590,
+     611,
+     637,
+     656
+    ],
+    "reach": [
+     370,
+     375,
+     378,
+     387,
+     405,
+     415
+    ],
+    "head_tube": [
+     129,
+     146,
+     165,
+     186,
+     212,
+     232
+    ],
+    "head_tube_angle": [
+     70.8,
+     71.8,
+     72.75,
+     73,
+     73.3,
+     73.3
+    ],
+    "seat_tube_angle": [
+     73.5,
+     73.5,
+     73.5,
+     73.5,
+     73.5,
+     73.5
+    ],
+    "chainstay": [
+     415,
+     415,
+     415,
+     415,
+     415,
+     415
+    ],
+    "bb_drop": [
+     73,
+     73,
+     73,
+     73,
+     73,
+     73
+    ],
+    "fork_rake": [
+     44.4,
+     44.4,
+     43.9,
+     44.0,
+     44.3,
+     43.6
+    ],
+    "wheelbase": [
+     991,
+     993,
+     993,
+     1006,
+     1029,
+     1044
+    ],
+    "front_center": [
+     587,
+     589,
+     589,
+     602,
+     625,
+     640
+    ],
+    "bb_height": [
+     270,
+     270,
+     270,
+     270,
+     270,
+     270
+    ],
+    "trail": [
+     72,
+     66,
+     61,
+     59,
+     57,
+     57
+    ],
+    "top_tube_horiz": [
+     540,
+     551,
+     561,
+     576,
+     602,
+     617
+    ],
+    "seat_tube": [
+     462,
+     492,
+     522,
+     552,
+     582,
+     612
+    ],
+    "standover": [
+     763,
+     788,
+     815,
+     840,
+     867,
+     891
+    ]
+   },
+   "derived": [
+    "bb_height",
+    "front_center",
+    "trail"
+   ]
+  },
+  {
+   "id": "canyon-grail-cf-slx",
+   "brand": "Canyon",
+   "model": "Grail CF SLX",
+   "year": 2026,
+   "category": "gravel",
+   "source": "canyon.com Geometry & dimensions PDF page, Grail CF SLX 8 AXS",
+   "source_url": "https://www.canyon.com/en-us/productpdf/geometry/?pid=4475",
+   "read": "2026-11-18",
+   "wheel": {
+    "size": "700c",
+    "tire_mm": 40
+   },
+   "sizes": [
+    "2XS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "notes": "Tire: stock Schwalbe G-One RS Evo 40 mm. Canyon does not publish fork offset, so fork_rake is solved from the published wheelbase, stack, reach, chainstay, BB drop and head angle (so the wheelbase check is circular; trail is derived from it). \"Bottom Bracket Offset\" in the chart is the BB drop. Size 2XL (reach 454, top tube 648, standover 909) omitted because it falls outside the build script sanity ranges.",
+   "geometry": {
+    "stack": [
+     545,
+     556,
+     573,
+     591,
+     613,
+     633
+    ],
+    "reach": [
+     372,
+     385,
+     394,
+     411,
+     427,
+     435
+    ],
+    "head_tube": [
+     123,
+     129,
+     145,
+     163,
+     187,
+     207
+    ],
+    "head_tube_angle": [
+     69.5,
+     71,
+     71.5,
+     71.5,
+     71.5,
+     71.8
+    ],
+    "seat_tube_angle": [
+     73.5,
+     73.5,
+     73.5,
+     73.5,
+     73.5,
+     73.5
+    ],
+    "chainstay": [
+     425,
+     425,
+     425,
+     425,
+     425,
+     425
+    ],
+    "bb_drop": [
+     75,
+     75,
+     75,
+     75,
+     75,
+     75
+    ],
+    "fork_rake": [
+     51.5,
+     52.0,
+     52.2,
+     52.2,
+     51.8,
+     52.4
+    ],
+    "wheelbase": [
+     1021,
+     1024,
+     1034,
+     1057,
+     1080,
+     1092
+    ],
+    "front_center": [
+     607,
+     610,
+     620,
+     643,
+     666,
+     678
+    ],
+    "bb_height": [
+     276,
+     276,
+     276,
+     276,
+     276,
+     276
+    ],
+    "trail": [
+     76,
+     66,
+     62,
+     62,
+     63,
+     60
+    ],
+    "top_tube_horiz": [
+     533,
+     550,
+     564,
+     586,
+     609,
+     623
+    ],
+    "seat_tube": [
+     420,
+     450,
+     480,
+     510,
+     540,
+     570
+    ],
+    "standover": [
+     745,
+     766,
+     789,
+     813,
+     838,
+     863
+    ]
+   },
+   "derived": [
+    "bb_height",
+    "front_center",
+    "trail"
+   ]
+  },
+  {
+   "id": "canyon-grizl-cf-slx",
+   "brand": "Canyon",
+   "model": "Grizl CF SLX",
+   "year": 2026,
+   "category": "gravel",
+   "source": "canyon.com Geometry & dimensions PDF page, Grizl CF SLX 8 Di2",
+   "source_url": "https://www.canyon.com/en-us/productpdf/geometry/?pid=2968",
+   "read": "2026-11-18",
+   "wheel": {
+    "size": "700c",
+    "tire_mm": 45
+   },
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "notes": "Sizes 2XS and XS omitted: they ship 27.5in wheels. Tire: Canyon blog says Grizl is generally equipped with 45 mm rubber. Canyon does not publish fork offset, so fork_rake is solved from the published wheelbase, stack, reach, chainstay, BB drop and head angle (so the wheelbase check is circular; trail is derived from it). \"Bottom Bracket Offset\" in the chart is the BB drop.",
+   "geometry": {
+    "stack": [
+     556,
+     579,
+     605,
+     626,
+     644
+    ],
+    "reach": [
+     397,
+     402,
+     409,
+     427,
+     436
+    ],
+    "head_tube": [
+     118,
+     138,
+     164,
+     185,
+     204
+    ],
+    "head_tube_angle": [
+     71,
+     72.25,
+     72.5,
+     72.75,
+     72.75
+    ],
+    "seat_tube_angle": [
+     73.5,
+     73.5,
+     73.5,
+     73.5,
+     73.5
+    ],
+    "chainstay": [
+     435,
+     435,
+     435,
+     435,
+     435
+    ],
+    "bb_drop": [
+     75,
+     75,
+     75,
+     75,
+     75
+    ],
+    "fork_rake": [
+     42.4,
+     43.0,
+     43.3,
+     43.4,
+     42.8
+    ],
+    "wheelbase": [
+     1036,
+     1037,
+     1050,
+     1072,
+     1086
+    ],
+    "front_center": [
+     612,
+     613,
+     626,
+     648,
+     662
+    ],
+    "bb_height": [
+     281,
+     281,
+     281,
+     281,
+     281
+    ],
+    "trail": [
+     78,
+     69,
+     67,
+     65,
+     66
+    ],
+    "top_tube_horiz": [
+     552,
+     564,
+     578,
+     602,
+     617
+    ],
+    "seat_tube": [
+     492,
+     522,
+     552,
+     582,
+     612
+    ],
+    "standover": [
+     789,
+     816,
+     845,
+     870,
+     892
+    ]
+   },
+   "derived": [
+    "bb_height",
+    "front_center",
+    "trail"
+   ]
+  },
+  {
+   "id": "canyon-ultimate-cf-slx",
+   "brand": "Canyon",
+   "model": "Ultimate CF SLX",
+   "year": 2026,
+   "category": "race",
+   "source": "canyon.com Geometry & dimensions PDF page, Ultimate CF SLX 8 Di2",
+   "source_url": "https://www.canyon.com/en-gb/productpdf/geometry/?pid=4372",
+   "read": "2026-11-18",
+   "wheel": {
+    "size": "700c",
+    "tire_mm": 28
+   },
+   "sizes": [
+    "2XS",
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL"
+   ],
+   "notes": "Read from the en-gb page; the en-us page (pid 3320) lists 3XS (27.5in wheels) and a different 2XS head angle (71.5 vs 70) that does not fit its own wheelbase. Tire: stock Continental GP 5000 S TR 28 mm. Canyon does not publish fork offset, so fork_rake is solved from the published wheelbase, stack, reach, chainstay, BB drop and head angle (so the wheelbase check is circular; trail is derived from it). \"Bottom Bracket Offset\" in the chart is the BB drop.",
+   "geometry": {
+    "stack": [
+     498,
+     520,
+     539,
+     560,
+     580,
+     606,
+     624
+    ],
+    "reach": [
+     372,
+     378,
+     390,
+     393,
+     401,
+     419,
+     429
+    ],
+    "head_tube": [
+     88,
+     107,
+     121,
+     142,
+     162,
+     188,
+     206
+    ],
+    "head_tube_angle": [
+     70,
+     71.2,
+     72.8,
+     73.25,
+     73.3,
+     73.5,
+     73.8
+    ],
+    "seat_tube_angle": [
+     73.5,
+     73.5,
+     73.5,
+     73.5,
+     73.5,
+     73.5,
+     73.5
+    ],
+    "chainstay": [
+     410,
+     410,
+     410,
+     410,
+     413,
+     415,
+     415
+    ],
+    "bb_drop": [
+     73,
+     73,
+     73,
+     73,
+     73,
+     73,
+     73
+    ],
+    "fork_rake": [
+     42.2,
+     43.0,
+     42.3,
+     43.1,
+     41.6,
+     41.8,
+     42.6
+    ],
+    "wheelbase": [
+     975,
+     979,
+     982,
+     988,
+     1003,
+     1029,
+     1042
+    ],
+    "front_center": [
+     576,
+     580,
+     583,
+     589,
+     601,
+     625,
+     638
+    ],
+    "bb_height": [
+     266,
+     266,
+     266,
+     266,
+     266,
+     266,
+     266
+    ],
+    "trail": [
+     78,
+     70,
+     61,
+     57,
+     58,
+     57,
+     54
+    ],
+    "top_tube_horiz": [
+     516,
+     529,
+     546,
+     555,
+     569,
+     594,
+     609
+    ],
+    "seat_tube": [
+     420,
+     450,
+     480,
+     510,
+     540,
+     570,
+     600
+    ],
+    "standover": [
+     720,
+     748,
+     775,
+     801,
+     828,
+     851,
+     874
+    ]
+   },
+   "derived": [
+    "bb_height",
+    "front_center",
+    "trail"
+   ]
+  },
+  {
+   "id": "cervelo-caledonia",
+   "brand": "Cerv\u00e9lo",
+   "model": "Caledonia",
+   "year": 2026,
+   "category": "endurance",
+   "source": "cervelo.com Caledonia geometry table",
+   "source_url": "https://www.cervelo.com/en-US/bikes/caledonia",
+   "read": "2026-11-18",
+   "wheel": {
+    "size": "700c",
+    "tire_mm": 32
+   },
+   "sizes": [
+    "48",
+    "51",
+    "54",
+    "56",
+    "58",
+    "61"
+   ],
+   "notes": "Tire: Cerv\u00e9lo says the geometry is optimized for a measured 32 mm tire (max 36 mm).",
+   "geometry": {
+    "stack": [
+     505,
+     530,
+     555,
+     580,
+     605,
+     630
+    ],
+    "reach": [
+     360,
+     369,
+     378,
+     387,
+     396,
+     405
+    ],
+    "head_tube": [
+     90,
+     110,
+     136,
+     163,
+     192,
+     218
+    ],
+    "head_tube_angle": [
+     70.5,
+     71.5,
+     72,
+     72,
+     72,
+     72
+    ],
+    "seat_tube_angle": [
+     75,
+     74,
+     74,
+     73,
+     73,
+     73
+    ],
+    "chainstay": [
+     415,
+     415,
+     415,
+     415,
+     415,
+     415
+    ],
+    "bb_drop": [
+     76.5,
+     76.5,
+     74,
+     74,
+     71.5,
+     71.5
+    ],
+    "fork_rake": [
+     60,
+     54,
+     51,
+     51,
+     51,
+     51
+    ],
+    "wheelbase": [
+     983,
+     986,
+     996,
+     1013,
+     1032,
+     1049
+    ],
+    "front_center": [
+     581,
+     583,
+     593,
+     610,
+     627,
+     644
+    ],
+    "bb_height": [
+     266,
+     266,
+     269,
+     269,
+     272,
+     272
+    ],
+    "trail": [
+     57.8,
+     57.8,
+     57.8,
+     57.8,
+     57.8,
+     57.8
+    ],
+    "top_tube_horiz": [
+     502,
+     522,
+     543,
+     565,
+     581,
+     598
+    ],
+    "seat_tube": [
+     447,
+     496,
+     530,
+     554,
+     577,
+     601
+    ],
+    "standover": [
+     701,
+     743,
+     775,
+     798,
+     824,
+     847
+    ]
+   },
+   "derived": [
+    "bb_height"
+   ]
+  },
+  {
+   "id": "cervelo-s5",
+   "brand": "Cerv\u00e9lo",
+   "model": "S5",
+   "year": 2026,
+   "category": "aero",
+   "source": "cervelo.com S5 geometry table",
+   "source_url": "https://www.cervelo.com/en-US/bikes/s5",
+   "read": "2026-11-18",
+   "wheel": {
+    "size": "700c",
+    "tire_mm": 28
+   },
+   "sizes": [
+    "48",
+    "51",
+    "54",
+    "56",
+    "58",
+    "61"
+   ],
+   "notes": "Tire width not stated on the page; 28 mm assumed (typical stock). Max clearance 34 mm.",
+   "geometry": {
+    "stack": [
+     496,
+     519,
+     542,
+     565,
+     588,
+     608
+    ],
+    "reach": [
+     367,
+     376,
+     384,
+     392,
+     401,
+     409
+    ],
+    "head_tube": [
+     64,
+     82,
+     104,
+     125,
+     152,
+     173
+    ],
+    "head_tube_angle": [
+     71,
+     72,
+     73,
+     73.5,
+     73.5,
+     73.5
+    ],
+    "seat_tube_angle": [
+     73,
+     73,
+     73,
+     73,
+     73,
+     73
+    ],
+    "chainstay": [
+     405,
+     405,
+     405,
+     405,
+     405,
+     405
+    ],
+    "bb_drop": [
+     74.5,
+     74.5,
+     72,
+     72,
+     69.5,
+     69.5
+    ],
+    "fork_rake": [
+     58.5,
+     52.5,
+     46.5,
+     43.5,
+     43.5,
+     43.5
+    ],
+    "wheelbase": [
+     973,
+     974,
+     975,
+     982,
+     999,
+     1013
+    ],
+    "front_center": [
+     579,
+     580,
+     581,
+     588,
+     604,
+     617
+    ],
+    "bb_height": [
+     266.5,
+     266.5,
+     269,
+     269,
+     271.5,
+     271.5
+    ],
+    "trail": [
+     55.5,
+     55.6,
+     55.6,
+     55.6,
+     55.6,
+     55.6
+    ],
+    "top_tube_horiz": [
+     520,
+     535,
+     550,
+     565,
+     581,
+     595
+    ],
+    "seat_tube": [
+     438,
+     459,
+     480,
+     502,
+     523,
+     542
+    ],
+    "standover": [
+     712,
+     734,
+     758,
+     781,
+     804,
+     822
+    ]
+   },
+   "derived": []
+  },
+  {
+   "id": "cervelo-soloist",
+   "brand": "Cerv\u00e9lo",
+   "model": "Soloist",
+   "year": 2026,
+   "category": "race",
+   "source": "cervelo.com Soloist geometry table",
+   "source_url": "https://www.cervelo.com/en-US/bikes/soloist",
+   "read": "2026-11-18",
+   "wheel": {
+    "size": "700c",
+    "tire_mm": 28
+   },
+   "sizes": [
+    "48",
+    "51",
+    "54",
+    "56",
+    "58",
+    "61"
+   ],
+   "notes": "Tire width not stated on the page; 28 mm assumed (typical stock).",
+   "geometry": {
+    "stack": [
+     496,
+     520,
+     545,
+     568,
+     591,
+     611
+    ],
+    "reach": [
+     369,
+     377,
+     383,
+     391,
+     400,
+     408
+    ],
+    "head_tube": [
+     89.6,
+     109.3,
+     132,
+     156,
+     182.8,
+     203.7
+    ],
+    "head_tube_angle": [
+     71,
+     72,
+     73,
+     73,
+     73,
+     73
+    ],
+    "seat_tube_angle": [
+     75,
+     74,
+     74,
+     73,
+     73,
+     73
+    ],
+    "chainstay": [
+     410,
+     410,
+     410,
+     410,
+     410,
+     410
+    ],
+    "bb_drop": [
+     76.5,
+     76.5,
+     74,
+     74,
+     71.5,
+     71.5
+    ],
+    "fork_rake": [
+     57.5,
+     51.5,
+     45.5,
+     45.5,
+     45.5,
+     45.5
+    ],
+    "wheelbase": [
+     976.8,
+     977.6,
+     978,
+     992.8,
+     1010.3,
+     1024.5
+    ],
+    "front_center": [
+     579.1,
+     579.9,
+     579.5,
+     594.2,
+     610.8,
+     624.8
+    ],
+    "bb_height": [
+     262,
+     262,
+     265,
+     265,
+     268,
+     268
+    ],
+    "trail": [
+     57.3,
+     57.3,
+     57.3,
+     57.3,
+     57.3,
+     57.3
+    ],
+    "top_tube_horiz": [
+     506,
+     526,
+     545,
+     565,
+     581,
+     595
+    ],
+    "seat_tube": [
+     432.2,
+     481.7,
+     507,
+     530.4,
+     553,
+     571.6
+    ],
+    "standover": [
+     707.6,
+     747.1,
+     773.8,
+     811.6,
+     820.7,
+     839
+    ]
+   },
+   "derived": [
+    "bb_height"
+   ]
+  },
+  {
+   "id": "cervelo-aspero",
+   "brand": "Cerv\u00e9lo",
+   "model": "\u00c1spero",
+   "year": 2026,
+   "category": "gravel",
+   "source": "cervelo.com \u00c1spero geometry table",
+   "source_url": "https://www.cervelo.com/en-US/bikes/aspero",
+   "read": "2026-11-18",
+   "wheel": {
+    "size": "700c",
+    "tire_mm": 40
+   },
+   "sizes": [
+    "48",
+    "51",
+    "54",
+    "56",
+    "58",
+    "61"
+   ],
+   "notes": "Tire width not stated on the page; 40 mm assumed (typical stock gravel tire).",
+   "geometry": {
+    "stack": [
+     505,
+     530,
+     555,
+     580,
+     605,
+     630
+    ],
+    "reach": [
+     370,
+     379,
+     388,
+     397,
+     406,
+     415
+    ],
+    "head_tube": [
+     83,
+     107,
+     133,
+     159,
+     188,
+     214
+    ],
+    "head_tube_angle": [
+     71,
+     71.5,
+     72,
+     72,
+     72,
+     72
+    ],
+    "seat_tube_angle": [
+     75,
+     74,
+     74,
+     73,
+     73,
+     73
+    ],
+    "chainstay": [
+     425,
+     425,
+     425,
+     425,
+     425,
+     425
+    ],
+    "bb_drop": [
+     78.5,
+     78.5,
+     76,
+     76,
+     73.5,
+     73.5
+    ],
+    "fork_rake": [
+     52,
+     49,
+     46,
+     46,
+     46,
+     46
+    ],
+    "wheelbase": [
+     990,
+     999,
+     1010,
+     1028,
+     1046,
+     1063
+    ],
+    "front_center": [
+     577,
+     587,
+     597,
+     614,
+     631,
+     648
+    ],
+    "bb_height": [
+     272,
+     272,
+     275,
+     275,
+     278,
+     278
+    ],
+    "trail": [
+     66,
+     66,
+     66,
+     66,
+     66,
+     66
+    ],
+    "top_tube_horiz": [
+     512,
+     532,
+     553,
+     575,
+     591,
+     608
+    ],
+    "seat_tube": [
+     437,
+     461,
+     485,
+     510,
+     530,
+     554
+    ],
+    "standover": [
+     681,
+     704,
+     733,
+     757,
+     784,
+     808
+    ]
+   },
+   "derived": [
+    "bb_height",
+    "trail"
+   ]
+  },
+  {
+   "id": "giant-defy-advanced-pro",
+   "brand": "Giant",
+   "model": "Defy Advanced Pro",
+   "year": 2026,
+   "category": "endurance",
+   "source": "giant-bicycles.com Defy Advanced Pro 1 (2026) geometry table",
+   "source_url": "https://www.giant-bicycles.com/ca/defy-advanced-pro-1",
+   "read": "2026-11-18",
+   "wheel": {
+    "size": "700c",
+    "tire_mm": 32
+   },
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "ML",
+    "L",
+    "XL"
+   ],
+   "geometry": {
+    "stack": [
+     527,
+     541,
+     558,
+     577,
+     596,
+     615
+    ],
+    "reach": [
+     369,
+     375,
+     380,
+     384,
+     393,
+     402
+    ],
+    "head_tube": [
+     125,
+     135,
+     150,
+     175,
+     195,
+     215
+    ],
+    "head_tube_angle": [
+     70.5,
+     71.8,
+     72.5,
+     72.5,
+     72.5,
+     72.5
+    ],
+    "seat_tube_angle": [
+     74.5,
+     74.0,
+     73.5,
+     73.0,
+     73.0,
+     73.0
+    ],
+    "chainstay": [
+     420,
+     420,
+     420,
+     420,
+     420,
+     420
+    ],
+    "bb_drop": [
+     75,
+     75,
+     75,
+     70,
+     70,
+     70
+    ],
+    "fork_rake": [
+     50,
+     50,
+     50,
+     50,
+     50,
+     50
+    ],
+    "wheelbase": [
+     995,
+     994,
+     998,
+     1010,
+     1025,
+     1040
+    ],
+    "front_center": [
+     587,
+     586,
+     590,
+     600,
+     615,
+     630
+    ],
+    "bb_height": [
+     268,
+     268,
+     268,
+     273,
+     273,
+     273
+    ],
+    "trail": [
+     71.6,
+     63.4,
+     58.6,
+     58.6,
+     58.6,
+     58.6
+    ],
+    "top_tube_horiz": [
+     515,
+     530,
+     545,
+     560,
+     575,
+     595
+    ],
+    "seat_tube": [
+     410,
+     445,
+     480,
+     515,
+     535,
+     565
+    ],
+    "standover": [
+     705,
+     733,
+     762,
+     796,
+     814,
+     841
+    ]
+   },
+   "derived": [
+    "bb_height",
+    "front_center"
+   ]
+  },
+  {
+   "id": "giant-propel-advanced-sl",
+   "brand": "Giant",
+   "model": "Propel Advanced SL",
+   "year": 2026,
+   "category": "aero",
+   "source": "giant-bicycles.com Propel Advanced SL frameset (2026) geometry table",
+   "source_url": "https://www.giant-bicycles.com/us/propel-advanced-sl-frameset",
+   "read": "2026-11-18",
+   "wheel": {
+    "size": "700c",
+    "tire_mm": 28
+   },
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "ML",
+    "L",
+    "XL"
+   ],
+   "notes": "Tire: 28 mm is the stock Gavia Course 0 on the Propel Advanced Pro 1 (frameset page lists max clearance 32 mm). Chart lists a 680-830 mm \"seat tube length\" (includes the integrated mast), so seat_tube is left null.",
+   "geometry": {
+    "stack": [
+     517,
+     528,
+     545,
+     562,
+     581,
+     596
+    ],
+    "reach": [
+     376,
+     383,
+     388,
+     393,
+     402,
+     412
+    ],
+    "head_tube": [
+     120,
+     130,
+     145,
+     165,
+     185,
+     200
+    ],
+    "head_tube_angle": [
+     71.0,
+     72.3,
+     73.0,
+     73.0,
+     73.0,
+     73.0
+    ],
+    "seat_tube_angle": [
+     74.5,
+     74.0,
+     73.5,
+     73.0,
+     73.0,
+     72.5
+    ],
+    "chainstay": [
+     405,
+     405,
+     405,
+     405,
+     405,
+     405
+    ],
+    "bb_drop": [
+     72,
+     70,
+     70,
+     67,
+     67,
+     67
+    ],
+    "fork_rake": [
+     45,
+     45,
+     45,
+     45,
+     45,
+     45
+    ],
+    "wheelbase": [
+     976,
+     977,
+     980,
+     991,
+     1006,
+     1020
+    ],
+    "front_center": [
+     581,
+     581,
+     584,
+     595,
+     610,
+     624
+    ],
+    "bb_height": [
+     267,
+     269,
+     269,
+     272,
+     272,
+     272
+    ],
+    "trail": [
+     70.5,
+     62.5,
+     57.8,
+     57.8,
+     57.8,
+     57.8
+    ],
+    "top_tube_horiz": [
+     520,
+     535,
+     550,
+     565,
+     580,
+     600
+    ],
+    "seat_tube": [
+     494,
+     505,
+     523,
+     541,
+     559,
+     575
+    ],
+    "standover": [
+     734,
+     755,
+     775,
+     794,
+     821,
+     834
+    ]
+   },
+   "derived": [
+    "bb_height",
+    "front_center",
+    "seat_tube"
+   ]
+  },
+  {
+   "id": "giant-revolt-advanced",
+   "brand": "Giant",
+   "model": "Revolt Advanced",
+   "year": 2026,
+   "category": "gravel",
+   "source": "giant-bicycles.com Revolt Advanced Pro 1 (2026) geometry table",
+   "source_url": "https://www.giant-bicycles.com/us/revolt-advanced-pro-1",
+   "read": "2026-11-18",
+   "wheel": {
+    "size": "700c",
+    "tire_mm": 40
+   },
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "ML",
+    "L",
+    "XL"
+   ],
+   "notes": "Chart gives SHORT and LONG chainstay/flip-chip columns (chainstay 425 vs 435, BB drop 80 vs 81, different trail and wheelbase); the SHORT values are used here. Tire: stock CADEX GX 700x40c.",
+   "geometry": {
+    "stack": [
+     556,
+     570,
+     586,
+     602,
+     616,
+     630
+    ],
+    "reach": [
+     381,
+     381,
+     387,
+     391,
+     397,
+     407
+    ],
+    "head_tube": [
+     125,
+     135,
+     150,
+     165,
+     180,
+     195
+    ],
+    "head_tube_angle": [
+     70.0,
+     71.0,
+     71.5,
+     72.0,
+     72.0,
+     72.0
+    ],
+    "seat_tube_angle": [
+     74.0,
+     73.5,
+     73.5,
+     73.0,
+     73.0,
+     73.0
+    ],
+    "chainstay": [
+     425,
+     425,
+     425,
+     425,
+     425,
+     425
+    ],
+    "bb_drop": [
+     80,
+     80,
+     80,
+     80,
+     80,
+     80
+    ],
+    "fork_rake": [
+     50,
+     50,
+     50,
+     50,
+     50,
+     50
+    ],
+    "wheelbase": [
+     1024,
+     1020,
+     1026,
+     1031,
+     1041,
+     1056
+    ],
+    "front_center": [
+     613,
+     608,
+     614,
+     618,
+     629,
+     643
+    ],
+    "bb_height": [
+     271,
+     271,
+     271,
+     271,
+     271,
+     271
+    ],
+    "trail": [
+     78,
+     72,
+     68,
+     65,
+     65,
+     65
+    ],
+    "top_tube_horiz": [
+     540,
+     550,
+     560,
+     575,
+     585,
+     600
+    ],
+    "seat_tube": [
+     430,
+     450,
+     470,
+     490,
+     510,
+     530
+    ],
+    "standover": [
+     724,
+     740,
+     757,
+     774,
+     791,
+     807
+    ]
+   },
+   "derived": [
+    "bb_height",
+    "front_center"
+   ]
+  },
+  {
+   "id": "giant-tcr-advanced-pro",
+   "brand": "Giant",
+   "model": "TCR Advanced Pro",
+   "year": 2026,
+   "category": "race",
+   "source": "giant-bicycles.com TCR Advanced Pro frameset (2026) geometry table",
+   "source_url": "https://www.giant-bicycles.com/us/tcr-advanced-pro-frameset",
+   "read": "2026-11-18",
+   "wheel": {
+    "size": "700c",
+    "tire_mm": 28
+   },
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "ML",
+    "L",
+    "XL"
+   ],
+   "notes": "Tire: 28 mm is the stock Gavia Course 0 on the complete bikes (frameset page lists max clearance 33 mm).",
+   "geometry": {
+    "stack": [
+     517,
+     528,
+     545,
+     562,
+     581,
+     596
+    ],
+    "reach": [
+     376,
+     383,
+     388,
+     393,
+     402,
+     412
+    ],
+    "head_tube": [
+     120,
+     130,
+     145,
+     165,
+     185,
+     200
+    ],
+    "head_tube_angle": [
+     71.0,
+     72.3,
+     73.0,
+     73.0,
+     73.0,
+     73.0
+    ],
+    "seat_tube_angle": [
+     74.5,
+     74.0,
+     73.5,
+     73.0,
+     73.0,
+     72.5
+    ],
+    "chainstay": [
+     405,
+     405,
+     405,
+     405,
+     405,
+     405
+    ],
+    "bb_drop": [
+     72,
+     70,
+     70,
+     67,
+     67,
+     67
+    ],
+    "fork_rake": [
+     45,
+     45,
+     45,
+     45,
+     45,
+     45
+    ],
+    "wheelbase": [
+     976,
+     977,
+     980,
+     991,
+     1006,
+     1020
+    ],
+    "front_center": [
+     581,
+     581,
+     584,
+     595,
+     610,
+     624
+    ],
+    "bb_height": [
+     267,
+     269,
+     269,
+     272,
+     272,
+     272
+    ],
+    "trail": [
+     72.1,
+     64,
+     59.2,
+     59.2,
+     59.2,
+     59.2
+    ],
+    "top_tube_horiz": [
+     520,
+     535,
+     550,
+     565,
+     580,
+     600
+    ],
+    "seat_tube": [
+     425,
+     445,
+     470,
+     500,
+     530,
+     560
+    ],
+    "standover": [
+     719,
+     734,
+     752,
+     768,
+     786,
+     803
+    ]
+   },
+   "derived": [
+    "bb_height",
+    "front_center"
+   ]
+  },
+  {
+   "id": "liv-langma-advanced-pro",
+   "brand": "Liv",
+   "model": "Langma Advanced Pro",
+   "year": 2026,
+   "category": "race",
+   "source": "liv-cycling.com Langma Advanced Pro 0 (2026) geometry table",
+   "source_url": "https://www.liv-cycling.com/gb/langma-advanced-pro-0",
+   "read": "2026-11-18",
+   "wheel": {
+    "size": "700c",
+    "tire_mm": 28
+   },
+   "sizes": [
+    "XXS",
+    "XS",
+    "S",
+    "M",
+    "L"
+   ],
+   "notes": "Women-specific; sizes XXS-L. Tire: stock CADEX Road Race GC 700x28c.",
+   "geometry": {
+    "stack": [
+     499,
+     517,
+     532,
+     553,
+     572
+    ],
+    "reach": [
+     364,
+     370,
+     377,
+     382,
+     386
+    ],
+    "head_tube": [
+     105,
+     120,
+     135,
+     155,
+     175
+    ],
+    "head_tube_angle": [
+     70.0,
+     71.0,
+     72.0,
+     72.5,
+     72.5
+    ],
+    "seat_tube_angle": [
+     75.0,
+     75.0,
+     74.5,
+     74.0,
+     73.5
+    ],
+    "chainstay": [
+     405,
+     405,
+     405,
+     405,
+     405
+    ],
+    "bb_drop": [
+     72,
+     72,
+     70,
+     70,
+     70
+    ],
+    "fork_rake": [
+     49,
+     49,
+     49,
+     49,
+     49
+    ],
+    "wheelbase": [
+     970,
+     973,
+     977,
+     984,
+     994
+    ],
+    "front_center": [
+     576,
+     580,
+     583,
+     590,
+     600
+    ],
+    "bb_height": [
+     267,
+     267,
+     269,
+     269,
+     269
+    ],
+    "trail": [
+     74,
+     68,
+     61,
+     58,
+     58
+    ],
+    "top_tube_horiz": [
+     498,
+     508,
+     524,
+     540,
+     555
+    ],
+    "seat_tube": [
+     390,
+     420,
+     450,
+     480,
+     510
+    ],
+    "standover": [
+     685,
+     707,
+     736,
+     763,
+     783
+    ]
+   },
+   "derived": [
+    "bb_height",
+    "front_center"
+   ]
+  },
+  {
+   "id": "scott-addict-endurance",
+   "brand": "Scott",
+   "model": "Addict",
+   "year": 2026,
+   "category": "endurance",
+   "source": "scott-sports.com 2026 Addict manual, Geometry & technical data table (PDF)",
+   "source_url": "https://asset-misc.scott-sports.com/Add/Addict_Manual_A4_2026_Scott-Sports_EN_2267141_1.pdf",
+   "read": "2026-11-18",
+   "wheel": {
+    "size": "700c",
+    "tire_mm": 32
+   },
+   "sizes": [
+    "47",
+    "49",
+    "52",
+    "54",
+    "56",
+    "58",
+    "61"
+   ],
+   "notes": "Chart lists BB offset as negative (-74 ... -72); stored as BB drop. Tire width not stated; 32 mm assumed (max 38 mm). seat_tube is \"BB center to top of seat tube\".",
+   "geometry": {
+    "stack": [
+     522,
+     534,
+     557,
+     578,
+     599,
+     619,
+     638
+    ],
+    "reach": [
+     372,
+     378,
+     382,
+     386,
+     389,
+     394,
+     402
+    ],
+    "head_tube": [
+     104,
+     115,
+     139,
+     161,
+     182,
+     201,
+     221
+    ],
+    "head_tube_angle": [
+     71.3,
+     71.8,
+     72,
+     72.2,
+     72.5,
+     73,
+     73
+    ],
+    "seat_tube_angle": [
+     75,
+     75,
+     74.5,
+     74,
+     73.5,
+     73.1,
+     73
+    ],
+    "chainstay": [
+     418,
+     418,
+     418,
+     418,
+     418,
+     418,
+     418
+    ],
+    "bb_drop": [
+     74,
+     74,
+     73,
+     72,
+     72,
+     72,
+     72
+    ],
+    "fork_rake": [
+     47,
+     47,
+     47,
+     47,
+     47,
+     47,
+     47
+    ],
+    "wheelbase": [
+     984,
+     991,
+     1000,
+     1009,
+     1016,
+     1022,
+     1036
+    ],
+    "front_center": [
+     578,
+     583,
+     593,
+     602,
+     609,
+     615,
+     628
+    ],
+    "bb_height": [
+     275,
+     275,
+     276,
+     277,
+     277,
+     277,
+     277
+    ],
+    "trail": [
+     68.5,
+     65.2,
+     64,
+     62.7,
+     60.8,
+     57.6,
+     57.6
+    ],
+    "top_tube_horiz": [
+     511,
+     521,
+     536,
+     551,
+     566,
+     582,
+     597
+    ],
+    "seat_tube": [
+     435,
+     455,
+     475,
+     495,
+     515,
+     535,
+     565
+    ],
+    "standover": [
+     742,
+     758,
+     780,
+     801,
+     821,
+     840,
+     865
+    ]
+   },
+   "derived": [
+    "front_center"
+   ]
+  },
+  {
+   "id": "scott-addict-gravel",
+   "brand": "Scott",
+   "model": "Addict Gravel",
+   "year": 2022,
+   "category": "gravel",
+   "source": "scott-sports.com Addict Gravel (MY22) tech manual, geometry table (PDF)",
+   "source_url": "https://asset-misc.scott-sports.com/Add/Addict_Gravel_Manual_A4_BIKE_SCOTT-Sports_EN.pdf",
+   "read": "2026-11-18",
+   "wheel": {
+    "size": "700c",
+    "tire_mm": 40
+   },
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "notes": "Newest Addict Gravel manual found is the MY22 one. \"BB offset\" -71 is stored as BB drop. Tire: max 45 mm per manual; stock width not stated, 40 mm assumed. seat_tube is \"BB center to top of seat tube\".",
+   "geometry": {
+    "stack": [
+     519,
+     544.4,
+     565.3,
+     589.9,
+     609.7
+    ],
+    "reach": [
+     374.1,
+     378.4,
+     387.1,
+     398.2,
+     406.1
+    ],
+    "head_tube": [
+     95,
+     122,
+     140,
+     166,
+     187
+    ],
+    "head_tube_angle": [
+     70,
+     70,
+     71,
+     71,
+     71
+    ],
+    "seat_tube_angle": [
+     74.5,
+     74,
+     73.5,
+     73,
+     73
+    ],
+    "chainstay": [
+     425,
+     425,
+     425,
+     425,
+     425
+    ],
+    "bb_drop": [
+     71,
+     71,
+     71,
+     71,
+     71
+    ],
+    "fork_rake": [
+     50,
+     50,
+     50,
+     50,
+     50
+    ],
+    "wheelbase": [
+     1009.4,
+     1022.9,
+     1029.2,
+     1048.7,
+     1063.5
+    ],
+    "front_center": [
+     595,
+     608,
+     614,
+     634,
+     648
+    ],
+    "bb_height": [
+     283,
+     283,
+     283,
+     283,
+     283
+    ],
+    "trail": [
+     75.6,
+     75.6,
+     69,
+     69,
+     69
+    ],
+    "top_tube_horiz": [
+     518,
+     534.5,
+     554.5,
+     578.5,
+     592.5
+    ],
+    "seat_tube": [
+     477,
+     507,
+     528,
+     546,
+     566
+    ],
+    "standover": [
+     759,
+     786,
+     807,
+     828,
+     847
+    ]
+   },
+   "derived": [
+    "front_center"
+   ]
+  },
+  {
+   "id": "scott-addict-rc",
+   "brand": "Scott",
+   "model": "Addict RC",
+   "year": 2025,
+   "category": "race",
+   "source": "scott-sports.com 2025 Addict RC manual, Geometry & technical data table (PDF)",
+   "source_url": "https://asset-misc.scott-sports.com/Add/Addict_RC_Manual_A4_2025_Scott-Sports_EN_2194728.pdf",
+   "read": "2026-11-18",
+   "wheel": {
+    "size": "700c",
+    "tire_mm": 28
+   },
+   "sizes": [
+    "47",
+    "49",
+    "52",
+    "54",
+    "56",
+    "58",
+    "61"
+   ],
+   "notes": "Chart prints fork rake as one 47 mm cell and one 44 mm cell without borders; assigned 47 to sizes 47-54 and 44 to 56-61 (the pair that makes the published wheelbase fit). \"BB offset\" in the chart is the BB drop. Tire width not stated; 28 mm assumed (max 34 mm). seat_tube is \"BB center to top of seat tube\".",
+   "geometry": {
+    "stack": [
+     501,
+     513,
+     526,
+     543,
+     565,
+     584,
+     604
+    ],
+    "reach": [
+     379,
+     386,
+     392,
+     395,
+     403,
+     406,
+     411
+    ],
+    "head_tube": [
+     90,
+     100,
+     113,
+     130,
+     150,
+     170,
+     190
+    ],
+    "head_tube_angle": [
+     71.3,
+     71.8,
+     72.3,
+     72.8,
+     73.4,
+     73.6,
+     73.8
+    ],
+    "seat_tube_angle": [
+     74.5,
+     74.5,
+     74,
+     73.6,
+     73.3,
+     72.9,
+     72.5
+    ],
+    "chainstay": [
+     410,
+     410,
+     410,
+     410,
+     410,
+     410,
+     410
+    ],
+    "bb_drop": [
+     74,
+     74,
+     73,
+     72,
+     72,
+     72,
+     72
+    ],
+    "fork_rake": [
+     47,
+     47,
+     47,
+     47,
+     44,
+     44,
+     44
+    ],
+    "wheelbase": [
+     977,
+     983,
+     989,
+     991,
+     999,
+     1006,
+     1015
+    ],
+    "front_center": [
+     578,
+     585,
+     590,
+     594,
+     600,
+     607,
+     616
+    ],
+    "bb_height": [
+     270.5,
+     270.5,
+     271.5,
+     272.5,
+     272.5,
+     272.5,
+     272.5
+    ],
+    "trail": [
+     65,
+     62,
+     59,
+     56,
+     55,
+     54,
+     53
+    ],
+    "top_tube_horiz": [
+     519,
+     528,
+     542,
+     555,
+     572,
+     586,
+     602
+    ],
+    "seat_tube": [
+     420,
+     440,
+     460,
+     480,
+     500,
+     520,
+     540
+    ],
+    "standover": [
+     725,
+     740,
+     758,
+     778,
+     799,
+     820,
+     840
+    ]
+   },
+   "derived": [
+    "front_center",
+    "trail"
+   ]
+  },
+  {
+   "id": "scott-foil-rc",
+   "brand": "Scott",
+   "model": "Foil RC",
+   "year": 2022,
+   "category": "aero",
+   "source": "scott-sports.com Foil RC (MY22) manual, Geometry & technical data table (PDF)",
+   "source_url": "https://asset-misc.scott-sports.com/Foi/Foil_RC_Manual_A4_2022_Scott-Sports_EN_4.pdf",
+   "read": "2026-11-18",
+   "wheel": {
+    "size": "700c",
+    "tire_mm": 28
+   },
+   "sizes": [
+    "47",
+    "49",
+    "52",
+    "54",
+    "56",
+    "58",
+    "61"
+   ],
+   "notes": "Newest Foil RC manual found is the MY22 one; check whether the current Foil RC changed. \"BB offset\" is stored as BB drop. Tire width not stated; 28 mm assumed. seat_tube is \"BB center to top of seat tube\".",
+   "geometry": {
+    "stack": [
+     505,
+     511,
+     527,
+     548,
+     568,
+     589,
+     606
+    ],
+    "reach": [
+     380,
+     388,
+     389,
+     389,
+     394.5,
+     400,
+     409
+    ],
+    "head_tube": [
+     103,
+     108,
+     121,
+     141,
+     161,
+     181,
+     199
+    ],
+    "head_tube_angle": [
+     70.5,
+     71,
+     72,
+     72.5,
+     73,
+     73.3,
+     73.3
+    ],
+    "seat_tube_angle": [
+     74.5,
+     74.5,
+     74,
+     73.6,
+     73.3,
+     73,
+     72.5
+    ],
+    "chainstay": [
+     412,
+     412,
+     412,
+     412,
+     412,
+     412,
+     412
+    ],
+    "bb_drop": [
+     70,
+     70,
+     70,
+     70,
+     70,
+     70,
+     70
+    ],
+    "fork_rake": [
+     45,
+     45,
+     45,
+     45,
+     45,
+     45,
+     45
+    ],
+    "wheelbase": [
+     987.7,
+     993.7,
+     990.7,
+     992.6,
+     999.9,
+     1008.6,
+     1022.7
+    ],
+    "front_center": [
+     586,
+     592,
+     589,
+     591,
+     598,
+     607,
+     621
+    ],
+    "bb_height": [
+     274.5,
+     274.5,
+     274.5,
+     274.5,
+     274.5,
+     274.5,
+     274.5
+    ],
+    "trail": [
+     73.5,
+     70.3,
+     64,
+     60.8,
+     57.7,
+     55.8,
+     55.8
+    ],
+    "top_tube_horiz": [
+     520,
+     530,
+     540,
+     550,
+     565,
+     580,
+     600
+    ],
+    "seat_tube": [
+     451.8,
+     481.9,
+     502.4,
+     522.6,
+     542.4,
+     559.8,
+     572.4
+    ],
+    "standover": [
+     746.4,
+     759.6,
+     779.4,
+     801,
+     820,
+     838,
+     853.3
+    ]
+   },
+   "derived": [
+    "front_center"
+   ]
+  }
+ ]
+}

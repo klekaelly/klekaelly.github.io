@@ -1,0 +1,152 @@
+/* klekaelly.dev home page.
+   The page is a workbench: a slate surface, and each project lying on it as a sheet of its own paper,
+   set in that dashboard's own typefaces and colors. The bench itself stays quiet. */
+
+@font-face {
+  font-family: "Hanken Grotesk"; src: url("fonts/hanken-grotesk.ttf") format("truetype");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+/* The project sheets borrow the fonts each demo already ships with. */
+@font-face {
+  font-family: "Besley"; src: url("finances/fonts/besley.woff2") format("woff2");
+  font-weight: 400 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Archivo"; src: url("finances/fonts/archivo.woff2") format("woff2");
+  font-weight: 400 700; font-style: normal; font-display: swap;
+}
+
+:root {
+  --bench: #2f3b3d;
+  --chalk: #e8edec;
+  --mist: #b4c0bf;
+  --bench-rule: #4c5b5c;
+  --focus: #f2c14e;
+  --measure: 66ch;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bench); }
+body {
+  margin: 0;
+  color: var(--chalk);
+  font: 400 1.0625rem/1.6 "Hanken Grotesk", "Nimbus Sans", Arial, sans-serif;
+  font-kerning: normal;
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+.bench { max-width: 72rem; margin: 0 auto; padding-inline: var(--gutter); }
+
+/* --- intro ------------------------------------------------------------------------------------ */
+.intro { padding-block: clamp(3rem, 10vw, 6.5rem) clamp(2.5rem, 6vw, 4rem); }
+.intro h1 {
+  margin: 0;
+  font-weight: 750;
+  font-size: clamp(2.75rem, 9vw, 5.5rem);
+  line-height: .95;
+  letter-spacing: -.035em;
+}
+.lede {
+  max-width: 34em;
+  margin: 1.4rem 0 0;
+  font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+  line-height: 1.5;
+  color: var(--chalk);
+}
+.elsewhere { display: flex; gap: 1.5rem; margin-top: 1.75rem; font-weight: 600; }
+
+/* --- project sheets --------------------------------------------------------------------------- */
+main { max-width: 76rem; margin: 0 auto; padding-inline: clamp(.5rem, 2vw, 2rem); display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
+
+.sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--text-face);
+}
+.sheet h2 {
+  margin: 0 0 .75rem;
+  font: 700 clamp(2rem, 4.5vw, 3rem)/1 var(--display);
+  letter-spacing: -.01em;
+}
+.sheet .what { margin: 0; font-size: 1.0625rem; line-height: 1.55; max-width: var(--measure); }
+.sheet .features { margin: 1.1rem 0 0; padding: 0; list-style: none; font-size: .975rem; line-height: 1.45; }
+.sheet .features li { padding: .5rem 0; border-top: 1px solid var(--hairline); }
+.sheet .features li:last-child { border-bottom: 1px solid var(--hairline); }
+.sheet .stack { margin: 1rem 0 0; font-size: .9rem; color: var(--ink-2); max-width: var(--measure); }
+.sheet .open {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: .7rem 1.1rem;
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+}
+.sheet .open:hover { background: var(--button-hover); }
+.sheet .shot { display: block; align-self: center; }
+.sheet .shot img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+}
+
+/* Finances: the paper ledger. Colors from its theme.css. */
+.finances {
+  --paper: #f4f6f0;
+  --ink: #1b2430;
+  --ink-2: #48525e;
+  --hairline: #cdd5c8;
+  --button-hover: #1d4e9e;
+  --display: "Besley", Georgia, serif;
+  --text-face: "Archivo", "Nimbus Sans", Arial, sans-serif;
+}
+.finances .features li { font-variant-numeric: tabular-nums; }
+
+/* Trader Joe's products: the grocer's flyer. Colors from its theme.css. */
+.traderjoes {
+  --paper: #f4ecdc;
+  --ink: #2a241d;
+  --ink-2: #564b3e;
+  --hairline: #e2d5bb;
+  --button-hover: #8f1722;
+  --display: "URW Bookman", "Bookman Old Style", "Bookman", Georgia, serif;
+  --text-face: "Ubuntu Sans", "Noto Sans", "Segoe UI", system-ui, sans-serif;
+}
+.traderjoes .open { background: #b01e2b; color: #fffaf0; }
+
+/* Bike frame viewer: workshop paper and frame orange. Colors from its style.css. */
+.bikes {
+  --paper: #f4f2ee;
+  --ink: #1d1d1b;
+  --ink-2: #6b6860;
+  --hairline: #dcd8cf;
+  --button-hover: #c2410c;
+  --display: "Archivo", "Nimbus Sans", Arial, sans-serif;
+  --text-face: "Archivo", "Nimbus Sans", Arial, sans-serif;
+}
+.bikes h2 { font-weight: 700; letter-spacing: -.02em; }
+
+/* --- how and footer ----------------------------------------------------------------------------- */
+.how { padding-block: clamp(3rem, 8vw, 5rem) clamp(3rem, 7vw, 5rem); }
+.how h2 { margin: 0 0 1rem; font-size: 1.5rem; font-weight: 700; letter-spacing: -.01em; }
+.how p { max-width: var(--measure); margin: 0 0 1rem; }
+.foot { padding-block: 2rem 3rem; color: var(--mist); font-size: .9rem; }
+.foot p { margin: 0; padding-top: 1.25rem; border-top: 1px solid var(--bench-rule); max-width: var(--measure); }
+
+@media (max-width: 760px) {
+  .sheet { grid-template-columns: 1fr; }
+  .sheet .shot { order: -1; }
+}

@@ -1,0 +1,1 @@
+{"count":24,"money_in":20300.0,"money_out":0.0,"net":20300.0,"group_by":"payee","groups":[{"key":"p-transfer---everyday-checking","label":"Transfer : Everyday checking","count":23,"total":13800.0,"money_out":0.0,"money_in":13800.0},{"key":"p-starting-balance","label":"Starting Balance","count":1,"total":6500.0,"money_out":0.0,"money_in":6500.0}]}

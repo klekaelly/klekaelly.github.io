@@ -1,0 +1,123 @@
+/* The store look, loaded last: cream paper, dark ink, a store red, serif headings like a grocer's flyer.
+   Colors and fonts come from theme.css; this file only shapes things. */
+
+/* ---------- paper and type ---------- */
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(120, 90, 40, 0.07) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+h1, h2, h3, .tile .value, .big-name, .phero-price, .pcard-name, .shelf-head h3, .grid-head h3, .trend-head h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.005em;
+}
+h2 { font-size: 18px; font-weight: 700; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:hover { color: var(--accent-dark); }
+::selection { background: color-mix(in srgb, var(--mustard) 45%, transparent); }
+
+/* ---------- masthead ---------- */
+.topbar { align-items: center; padding-block: 22px 16px; border-bottom: 3px double var(--text); margin-bottom: 4px; }
+.masthead { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.mark { width: 60px; height: 60px; flex: none; filter: drop-shadow(0 2px 0 rgba(42, 36, 29, 0.25)); }
+.kicker {
+  font-family: var(--font-display); font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 2px;
+}
+.topbar h1 { font-size: 34px; line-height: 1.05; color: var(--text); font-weight: 700; margin: 0 0 4px; }
+.topbar .calc-key { margin-top: 2px; }
+@media (max-width: 560px) {
+  .topbar h1 { font-size: 26px; }
+  .mark { width: 46px; height: 46px; }
+}
+
+/* ---------- tabs: like the dividers in a flyer ---------- */
+.tabs { border-bottom: 1px solid var(--border); gap: 2px; margin-top: 6px; }
+.tabs a {
+  font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--text-2);
+  padding: 10px 14px 9px; border-bottom: 3px solid transparent; border-radius: 8px 8px 0 0;
+}
+.tabs a:hover { color: var(--accent); background: var(--hover); }
+.tabs a[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); background: var(--surface); }
+
+/* ---------- cards and tiles: sheets of paper ---------- */
+.card, .tile, .pcard {
+  background: var(--surface); border-color: var(--border);
+  box-shadow: 0 1px 0 rgba(90, 60, 20, 0.06), 0 10px 24px -18px rgba(90, 60, 20, 0.35);
+}
+.card { border-radius: 14px; }
+.tile { border-radius: 12px; }
+.tile .label { text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; font-weight: 600; color: var(--muted); }
+.tile .value { font-weight: 700; color: var(--text); }
+.card-head h2 { font-size: 19px; }
+
+/* ---------- buttons and chips ---------- */
+button { border-radius: 999px; padding: 6px 14px; }
+button:hover:not(:disabled) { background: var(--hover); }
+button.primary, .snap-button, #sync-btn {
+  background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700;
+  box-shadow: 0 2px 0 var(--accent-dark);
+}
+button.primary:hover:not(:disabled), .snap-button:hover:not(:disabled) { background: var(--accent-dark); border-color: var(--accent-dark); }
+button.primary:active:not(:disabled), .snap-button:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 1px 0 var(--accent-dark); }
+button.link:hover { background: none; }
+.fchip { background: var(--surface); }
+.fchip.on, .subnav a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.subnav a { font-weight: 600; }
+.segmented { border-radius: 999px; }
+input, select { border-radius: 10px; background: var(--surface); }
+.big-search { border-radius: 999px; padding-inline: 18px; border-width: 1.5px; }
+.big-search:focus-visible { outline-color: var(--accent); }
+
+/* ---------- product cards ---------- */
+.pcard { border-radius: 14px; }
+.pcard:hover { box-shadow: 0 1px 0 rgba(90, 60, 20, 0.06), 0 14px 28px -16px rgba(90, 60, 20, 0.45); }
+.pcard-name { font-size: 14px; font-weight: 700; }
+.pcard-aisle { text-transform: uppercase; letter-spacing: 0.05em; font-size: 10px; }
+.pcard-price { font-weight: 600; }
+.pbadge.new {
+  background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
+  font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; transform: rotate(-2deg);
+}
+.pbadge.fast { color: #6b4b00; background: color-mix(in srgb, var(--mustard) 22%, var(--surface)); border-color: color-mix(in srgb, var(--mustard) 60%, transparent); }
+.slot-num { background: var(--accent); color: var(--accent-ink); font-family: var(--font-display); box-shadow: 0 2px 0 var(--accent-dark); }
+
+/* ---------- section headings (shelves, Trends) ---------- */
+.shelf-head h3, .grid-head h3 { font-size: 19px; }
+.trend-head { border-top: 0; padding-top: 10px; }
+.trend-head h2 { font-size: 22px; display: flex; align-items: center; gap: 12px; }
+.trend-head h2::after { content: ""; flex: 1; border-top: 2px dotted var(--border); }
+
+/* ---------- tables ---------- */
+th { text-transform: uppercase; letter-spacing: 0.05em; font-size: 11px; color: var(--muted); }
+th, td { border-bottom-color: var(--grid); }
+tbody tr:hover, tr.clickable:hover { background: color-mix(in srgb, var(--mustard) 9%, transparent); }
+
+/* ---------- Insights: a note pinned to the board ---------- */
+.insights-panel { border-color: color-mix(in srgb, var(--accent) 30%, var(--border)); background: var(--surface); }
+.insight-card { background: color-mix(in srgb, var(--bg) 35%, var(--surface)); border-radius: 12px; }
+.insight-card h3 { font-family: var(--font-display); font-size: 16px; }
+
+/* ---------- notes and footer ---------- */
+.nudge, .caution { border-radius: 12px; }
+.site-foot {
+  max-width: 1200px; margin: 8px auto 28px; padding-top: 12px; border-top: 3px double var(--border);
+  text-align: center; font-size: 12px; color: var(--muted);
+}
+
+@media print {
+  body { background-image: none; }
+  .card, .tile, .pcard { box-shadow: none; }
+  .site-foot { display: none; }
+}
+
+/* Scrollbars (the shelves scroll sideways): paper-colored, not the browser's white */
+* { scrollbar-color: color-mix(in srgb, var(--text) 25%, var(--border)) transparent; }
+.shelf-row, .table-wrap { scrollbar-width: thin; }
+
+/* Product names in tables: ink, red on hover (a page of red underlined links reads as noise) */
+td a, .cold-name { color: var(--text); text-decoration: none; font-weight: 600; }
+td a:hover, .cold-name:hover { color: var(--accent); text-decoration: underline; }
+
+/* Search: the note when only close matches were found */
+.close-note { color: #6b4b00; background: color-mix(in srgb, var(--mustard) 18%, var(--surface)); border-radius: 999px; padding: 2px 10px; }

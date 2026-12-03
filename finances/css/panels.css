@@ -1,0 +1,75 @@
+/* Critical bar, slide-out panels (alerts, settings). */
+
+/* ---------- alerts ---------- */
+.alerts-btn { display: inline-flex; align-items: center; gap: 7px; }
+.badge {
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; font-size: 11.5px; font-weight: 700;
+  display: inline-grid; place-items: center; background: var(--warn-mark); color: #fff;
+}
+.badge.critical { background: var(--critical); }
+@media (prefers-color-scheme: dark) { .badge { color: #111714; } }
+
+/* Critical alerts: one line each at the top of every page; the full story is in the Alerts panel. */
+.critical-bar { display: grid; gap: 4px; }
+.critical-item {
+  display: flex; gap: 10px; align-items: baseline; padding: 7px 12px;
+  border-left: 3px solid var(--critical); background: var(--critical-wash);
+}
+.critical-item strong { flex: 1; min-width: 0; font-weight: 600; }
+.critical-item .critical-label { color: var(--critical); font-weight: 600; flex: none; }
+.critical-item .link { flex: none; }
+.critical-bar .more { justify-self: start; }
+
+.sev-icon { flex: none; width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: var(--ink-3); font-size: 0; }
+.sev-pill.critical .sev-icon { background: var(--critical); border-radius: 0; }
+.sev-pill.warn .sev-icon { background: var(--warn-mark); border-radius: 1px; transform: rotate(45deg) scale(0.88); }
+.sev-pill.info .sev-icon { background: none; border: 2px solid var(--ink-3); }
+.sev-pill { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+.sev-pill.critical { color: var(--critical); }
+
+.backdrop {
+  position: fixed; inset: 0; background: rgba(17, 23, 20, 0.4); z-index: 19;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.backdrop.open { opacity: 1; pointer-events: auto; }
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100%); z-index: 20;
+  background: var(--raised); border-left: 1px solid var(--ink);
+  display: flex; flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  transform: translateX(100%); visibility: hidden; transition: transform 0.22s ease, visibility 0s linear 0.22s;
+}
+.drawer.open { transform: none; visibility: visible; transition: transform 0.22s ease; }
+@media (prefers-reduced-motion: reduce) { .drawer, .backdrop { transition: none; } }
+.drawer-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 18px 18px 10px; }
+.drawer-head h2 { font-size: 20px; }
+.icon-btn { padding: 3px 10px; font-size: 12.5px; }
+.drawer-tabs { display: flex; gap: 18px; padding: 0 18px; border-bottom: 1px solid var(--hairline); }
+.drawer-tabs button {
+  border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 7px 0;
+  color: var(--ink-2); font-size: 13px; margin-bottom: -1px;
+}
+.drawer-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+.drawer-body { flex: 1; overflow-y: auto; padding: 6px 18px 24px; display: flex; flex-direction: column; }
+.drawer-bulk { display: flex; justify-content: flex-end; padding-top: 6px; }
+.alert-card { padding: 12px 0; display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid var(--hairline); }
+.alert-card.resolved { opacity: 0.7; }
+.alert-card:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+.alert-top { display: flex; justify-content: space-between; align-items: center; }
+.alert-text { color: var(--ink-2); font-size: 13px; }
+.alert-meta { color: var(--ink-3); font-size: 12.5px; }
+.alert-actions { display: flex; gap: 18px; font-size: 13px; margin-top: 2px; }
+
+/* ---------- settings panel ---------- */
+.settings-group { display: flex; flex-direction: column; gap: 10px; padding: 12px 0 16px; border-bottom: 1px solid var(--hairline); }
+.settings-group:last-child { border-bottom: 0; }
+.settings-group h3 { margin: 0; color: var(--ink); font: 600 15px var(--display); }
+.setting { display: flex; flex-direction: column; gap: 4px; }
+.setting-label { font-weight: 600; font-size: 13px; }
+.setting .money-input { width: 140px; text-align: left; }
+.setting-help { color: var(--ink-2); font-size: 12.5px; }
+.settings-preview { border-left: 3px solid var(--link); background: var(--wash); padding: 8px 10px; font-size: 13px; }
+.settings-status { min-height: 1.2em; }
+.settings-group .segmented { align-self: flex-start; }
+
+.drawer-foot { padding: 10px 18px 14px; border-top: 1px solid var(--hairline); }

@@ -1,0 +1,2 @@
+/* Finances demo only: syncing needs the real budget, so the button isn't shown. */
+#sync-btn { display: none; }
