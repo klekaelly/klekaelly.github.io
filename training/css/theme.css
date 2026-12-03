@@ -1,0 +1,66 @@
+/* Typefaces and color tokens for light and dark mode. Everything else uses these variables.
+
+   The look is a trail map and the signs along it: a pale map sheet, forest-black ink, sign green for
+   the things you press, contour brown for what this dashboard works out itself. Sections sit straight
+   on the sheet under a short heavy bar, like a map legend, instead of each living in a rounded box. */
+
+/* Both typefaces are bundled (fonts/), so the page never calls out to a font service.
+   National Park: drawn from the routed lettering on US park trail signs; titles and big figures.
+   Public Sans: plain, with numerals that line up in columns; everything else. */
+@font-face { font-family: "National Park"; src: url("../fonts/national-park.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("../fonts/public-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --display: "National Park", "Public Sans", "Noto Sans", sans-serif;
+  --text-face: "Public Sans", "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --bg: #f3f4ef;            /* the map sheet; charts are drawn straight on it */
+  --surface: #f3f4ef;
+  --raised: #fbfcf8;        /* inputs, tooltips */
+  --border: #b9c0b4;
+  --line: #d3d7cd;
+  --grid: #dde0d6;
+  --text: #1f2a24;
+  --text-2: #4c5750;
+  --muted: #636e67;
+  --accent: #1c5d3f;        /* sign green: links, the main button */
+  --brown: #9a5b2a;         /* contour brown: marks what this dashboard computed */
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --c1: #2a78d6; --c2: #eb6834; --c3: #1baf7a; --c4: #eda100;
+  --c5: #e87ba4; --c6: #008300; --c7: #6250d6; --c8: #8a8984;
+  --zero-cell: #e7e9e1;
+  --good: #17692d;
+  --critical: #b3261e;
+  --warn: #8a5200;
+  --warn-bg: #f4ecd3;
+  --hover: rgba(31, 42, 36, 0.055);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #131815;
+    --surface: #131815;
+    --raised: #1c231f;
+    --border: #46524a;
+    --line: #2c352f;
+    --grid: #252d28;
+    --text: #e6eae3;
+    --text-2: #b5beb6;
+    --muted: #8b958d;
+    --accent: #7fc79f;
+    --brown: #d19a66;
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --c1: #3987e5; --c2: #d95926; --c3: #199e70; --c4: #c98500;
+    --c5: #d55181; --c6: #008300; --c7: #9085e9; --c8: #6f6e69;
+    --zero-cell: #1e2622;
+    --good: #5cc777;
+    --critical: #f0837a;
+    --warn: #e0a84a;
+    --warn-bg: #2e2610;
+    --hover: rgba(230, 234, 227, 0.07);
+  }
+}

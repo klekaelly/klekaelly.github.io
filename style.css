@@ -16,6 +16,15 @@
   font-weight: 400 700; font-style: normal; font-display: swap;
 }
 
+@font-face {
+  font-family: "National Park"; src: url("training/fonts/national-park.woff2") format("woff2");
+  font-weight: 400 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Public Sans"; src: url("training/fonts/public-sans.woff2") format("woff2");
+  font-weight: 400 700; font-style: normal; font-display: swap;
+}
+
 :root {
   --bench: #2f3b3d;
   --chalk: #e8edec;
@@ -115,6 +124,18 @@ main { max-width: 76rem; margin: 0 auto; padding-inline: clamp(.5rem, 2vw, 2rem)
 }
 .finances .features li { font-variant-numeric: tabular-nums; }
 
+/* Training: the trail map. Colors from its theme.css. */
+.training {
+  --paper: #f3f4ef;
+  --ink: #1f2a24;
+  --ink-2: #4c5750;
+  --hairline: #d3d7cd;
+  --button-hover: #144a31;
+  --display: "National Park", "Public Sans", "Noto Sans", sans-serif;
+  --text-face: "Public Sans", "Noto Sans", Arial, sans-serif;
+}
+.training .open { background: #1c5d3f; color: #fbfcf8; }
+
 /* Trader Joe's products: the grocer's flyer. Colors from its theme.css. */
 .traderjoes {
   --paper: #f4ecdc;
@@ -145,6 +166,28 @@ main { max-width: 76rem; margin: 0 auto; padding-inline: clamp(.5rem, 2vw, 2rem)
 .how p { max-width: var(--measure); margin: 0 0 1rem; }
 .foot { padding-block: 2rem 3rem; color: var(--mist); font-size: .9rem; }
 .foot p { margin: 0; padding-top: 1.25rem; border-top: 1px solid var(--bench-rule); max-width: var(--measure); }
+
+/* Wide screens: the four sheets in two rows of two, each laid out landscape: title and picture side by side,
+   the features in two columns across, then the stack line and the button. */
+@media (min-width: 1100px) {
+  main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sheet {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "title shot" "what shot" "features features" "stack open";
+    grid-template-rows: auto 1fr auto auto;
+    column-gap: 1.75rem; row-gap: .9rem;
+    padding: clamp(1.5rem, 2.4vw, 2.25rem);
+  }
+  .sheet-text { display: contents; }
+  .sheet h2 { grid-area: title; margin: 0; font-size: clamp(1.75rem, 2.6vw, 2.4rem); }
+  .sheet .what { grid-area: what; font-size: 1rem; }
+  .sheet .shot { grid-area: shot; align-self: start; }
+  .sheet .features { grid-area: features; margin: .4rem 0 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.75rem; font-size: .925rem; }
+  .sheet .features li:last-child { border-bottom: 0; }
+  .sheet .features li:nth-last-child(-n+2) { border-bottom: 1px solid var(--hairline); }
+  .sheet .stack { grid-area: stack; margin: 0; align-self: center; font-size: .85rem; }
+  .sheet .open { grid-area: open; margin: 0; justify-self: end; align-self: center; }
+}
 
 @media (max-width: 760px) {
   .sheet { grid-template-columns: 1fr; }

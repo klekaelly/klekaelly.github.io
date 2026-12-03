@@ -1,0 +1,3 @@
+/* Training demo: no syncing, and the course is preset (a new GPX file isn't read in the demo).
+   Loaded before the dashboard's own styles, so the selectors are a step more specific. */
+body #sync-btn, body .drop-zone { display: none; }

@@ -55,7 +55,7 @@
     if (url.pathname.startsWith("/api/")) {
       if (method === "GET" || method === "HEAD") {
         const override = (window.demoReads || {})[url.pathname];
-        const local = override ? await override() : null;
+        const local = override ? await override(url.searchParams) : null;
         return local ? json(local) : read(url.pathname, url.searchParams);
       }
       const handler = (window.demoWrites || {})[url.pathname];

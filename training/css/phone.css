@@ -1,0 +1,110 @@
+/* The phone layout, loaded last. Everything here applies to narrow screens only (a phone held upright);
+   wide screens are untouched. Opened on a phone through ./dashboard phone (see the guide).
+
+   What changes on a phone:
+   - a one-line header (title, Sync now, Guide), and the seven pages as a bar along the bottom, in thumb's reach;
+   - figures two across; tables keep their columns and scroll sideways;
+   - text boxes and menus at 16px (smaller ones make iPhones zoom in when tapped), and larger things to tap. */
+
+/* .wide-only / .phone-only: wording that differs between the two (short page names in the bar) */
+.tab-icon, .phone-only { display: none; }
+
+/* A phone turned sideways gets the regular layout, kept clear of the notch and the rounded corners */
+@media screen {
+  body { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+}
+/* Any touch screen, at any width: iPhones and iPads zoom in on a tapped text box or menu smaller than 16px */
+@media screen and (pointer: coarse) {
+  input, select, textarea, .ask-input { font-size: 16px; }
+}
+
+@media screen and (max-width: 640px) {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    padding-left: max(14px, env(safe-area-inset-left, 0px));
+    padding-right: max(14px, env(safe-area-inset-right, 0px));
+    padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px));   /* room for the bar along the bottom */
+    -webkit-tap-highlight-color: var(--hover);
+  }
+  .wide-only { display: none; }
+  .phone-only { display: inline; }
+
+  /* ---------- header: the title, Sync now and Guide on one line, the sync status under them ---------- */
+  .topbar { padding-block: 12px 10px; gap: 4px 12px; align-items: center; border-bottom: 3px solid var(--text); margin-bottom: 16px; }
+  .topbar h1 { font-size: 24px; }
+  .topbar > div:first-child .muted { display: none; }       /* the counts and the triangle's key: they're in the Guide */
+  .sync-box { flex: 1; grid-template-columns: 1fr auto auto; align-items: center; gap: 2px 14px; justify-items: end; }
+  .sync-box #sync-btn { grid-column: 2; grid-row: 1; }
+  .sync-box .guide-link { grid-column: 3; grid-row: 1; font-size: 14px; }
+  .sync-box .guide-link a { display: inline-block; padding: 8px 0; }
+  .sync-box #sync-status { grid-column: 1 / -1; grid-row: 2; text-align: right; }
+
+  /* ---------- the pages: a bar along the bottom ---------- */
+  .tabs {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; max-width: none; margin: 0;
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0;
+    padding: 4px max(4px, env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(4px, env(safe-area-inset-left, 0px));
+    background: var(--bg); border-top: 2px solid var(--text); border-bottom: 0;
+  }
+  .tabs a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    min-height: 50px; padding: 5px 0 4px; margin: 0; border: 0; border-top: 3px solid transparent;
+    font-size: 10.5px; line-height: 1.1; white-space: nowrap;
+  }
+  .tabs a[aria-current="page"] { color: var(--accent); border-top-color: var(--accent); background: var(--hover); }
+  .tab-icon { display: block; width: 22px; height: 22px; }
+  .tooltip { z-index: 40; max-width: calc(100vw - 16px); }
+
+  /* ---------- spacing and figures ---------- */
+  main { gap: 16px; padding-bottom: 20px; }
+  .view { gap: 26px; }
+  .grid-2 { gap: 26px; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+  .tile .value { font-size: 23px; }
+  h2.big { font-size: 25px; }
+  .mini-stats { gap: 14px 22px; }
+
+  /* ---------- things to tap ---------- */
+  input, select, textarea, .ask-input { font-size: 16px; }
+  button, select, input[type="search"], input[type="text"], input[type="date"], input[type="time"], input[type="number"] { min-height: 40px; }
+  button.link, .sort-btn, .segmented button { min-height: 0; }
+  .segmented button { padding: 8px 12px; font-size: 13.5px; }
+  .sort-btn { padding-block: 10px; }
+  th.num .sort-btn { padding-block: 10px; }
+  th, td { padding-block: 9px; }
+  summary { padding: 7px 0; font-size: 13.5px; }
+  .insight-link, .card-head a, .pager a { display: inline-block; padding: 6px 0; }
+  input[type="checkbox"] { width: 20px; height: 20px; }
+  .chip { padding: 8px 12px; font-size: 14px; text-align: left; }
+  .stop-input { width: 72px; min-height: 36px; }
+  .num-input { width: 92px; }
+
+  /* ---------- tables: keep the columns, scroll sideways, with a shadow where there's more ---------- */
+  .table-wrap {
+    -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+    margin-right: -14px; padding-right: 14px;      /* scroll out to the edge of the screen */
+    background:
+      linear-gradient(to right, var(--bg) 40%, transparent) left / 36px 100% no-repeat local,
+      linear-gradient(to left, var(--bg) 40%, transparent) right / 36px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgba(60, 70, 60, 0.3), transparent) left / 10px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgba(60, 70, 60, 0.3), transparent) right / 10px 100% no-repeat scroll;
+  }
+  td.wrap { min-width: 132px; }
+
+  /* ---------- forms ---------- */
+  .controls { gap: 10px 14px; }
+  .control-buttons { margin-left: 0; }
+  input[type="search"] { min-width: 0; width: 100%; }
+  .ask-form { flex-wrap: wrap; }
+  .ask-input { flex: 1 1 100%; }
+  .ask-form button { flex: 1; }
+  .ask-question { max-width: 92%; }
+  .ask-reply { max-width: 100%; }
+
+  /* ---------- How it works ---------- */
+  .guide-top { flex-wrap: wrap; border-bottom: 0; margin-bottom: 4px; }
+  .guide-top .muted { display: block !important; }
+  .guide-top a { display: inline-block; padding: 6px 0; }
+  .guide h2 { font-size: 18px; }
+  .guide td, .guide th { white-space: normal; }
+}

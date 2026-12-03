@@ -1,0 +1,78 @@
+<!doctype html>
+<!--
+  "How it works" guide, opened from the dashboard's header. Plain HTML, so it can also be read from the repo.
+  It is committed to git: keep it free of secrets, personal numbers, names and locations.
+  Update it with every change to how the project behaves.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#f3f4ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131815" media="(prefers-color-scheme: dark)">
+  <title>How it works · Training</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/training.css">
+  <link rel="stylesheet" href="css/phone.css">
+  <script src="js/errors.js"></script>
+</head>
+<body>
+<header class="topbar guide-top">
+  <div><h1>How this dashboard works</h1>
+    <p class="muted small">What the dashboard shows and how it works it out.</p></div>
+  <p><a href="">← Back to the dashboard</a></p>
+</header>
+<main class="guide-page">
+<section class="card guide">
+  <h2>What's here</h2>
+  <p>A training dashboard built on the records a Garmin watch keeps: every run and ride, second by second, plus sleep,
+    heart-rate variability (HRV), resting heart rate and stress. It turns them into answers: how fit you are, how hills
+    and heat change your pace, how long a race would take, and what to do next.</p>
+  <p>This demo runs on a made-up athlete: two years of runs, rides and sleep, simulated second by second and written as
+    real watch files, so every chart and model works exactly as it does on real data.</p>
+</section>
+<section class="card guide">
+  <h2>How the numbers are calculated</h2>
+  <p>Numbers marked with a small brown triangle <span class="calc-tag"></span> are calculated by the dashboard. Everything else
+    is what the watch reports.</p>
+  <h3>Fitness, fatigue and form</h3>
+  <p>The standard training-load model: fitness is the 42-day weighted average of daily training load, fatigue the 7-day one,
+    and form is fitness minus fatigue. Above +5 is fresh; below &minus;10 is training hard.</p>
+  <h3>Conditions-adjusted pace</h3>
+  <p>The pace a run's effort would have produced on flat ground at a cool temperature. One regression over every minute of
+    every outdoor run learns this athlete's own cost of hills, heat, trails and heart-rate drift, then removes the hills and
+    heat from each run.</p>
+  <h3>Pace by grade</h3>
+  <p>How much each incline or decline changes pace, from every 200&nbsp;m of every run. The same-effort line holds heart rate
+    steady and compares each run only with itself, so fitness and weather can't be mistaken for hills.</p>
+  <h3>Race plan</h3>
+  <p>A course file in, a finish time and aid-station arrival times out. The plan uses this athlete's pace on each grade, a
+    slowdown after hour four, the temperature effect and their usual stops. Every long run is predicted from the runs before
+    it, which gives the strong-to-tough range, and two races are predicted by a model that never saw them.</p>
+  <h3>Power curve</h3>
+  <p>For each duration from 5 seconds to 2 hours, the best average power held, read from the original ride files.</p>
+</section>
+<section class="card guide">
+  <h2>Insights, Suggestions and Ask</h2>
+  <p><strong>The statistics come first.</strong> About 25 findings, such as sleep against the next day's running
+    efficiency or recovery after hard days, are computed exactly, with their sample sizes and p-values. Suggestions come from
+    rules that check a condition in the data, such as a jump in weekly mileage.</p>
+  <p><strong>The AI only words them.</strong> A language model running on the owner's own computer writes each card in plain
+    English. Every number it uses must match the computed finding, or the card shows the finding itself. The evidence is
+    under each card.</p>
+  <p><strong>Ask</strong> answers plain-English questions. The model picks a lookup, the code runs it and does all the
+    arithmetic, and every number in the answer is checked against the rows. Each answer shows its query and rows.</p>
+</section>
+<section class="card guide">
+  <h2>Built with</h2>
+  <p>Python's standard library on the server, including a decoder for Garmin's FIT file format, and plain JavaScript in the
+    browser, with charts drawn by hand. Nothing loads from the internet. The real dashboard runs on the owner's laptop and
+    reads their own Garmin account.</p>
+</section>
+</main>
+</body>
+</html>

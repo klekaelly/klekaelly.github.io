@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Training</title>
+  <meta name="demo" content="{&quot;now&quot;: &quot;2026-12-02T09:00:00-07:00&quot;, &quot;home&quot;: &quot;/&quot;}">
+  <meta name="description" content="Demo of a running and cycling training dashboard, on a made-up athlete.">
+  <link rel="stylesheet" href="demo/demo.css">
+  <link rel="stylesheet" href="demo/demo-training.css">
+  <script src="demo/writes.js"></script>
+  <script src="demo/demo.js"></script>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <!-- On a phone (./dashboard phone): Add to Home Screen gives it this icon and name, and opens it like an app -->
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="app.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Training">
+  <meta name="theme-color" content="#f3f4ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131815" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/charts.css">
+  <link rel="stylesheet" href="css/training.css">
+  <link rel="stylesheet" href="css/phone.css">
+  <script src="js/errors.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Training</h1>
+      <p class="muted small" id="cache-line"></p>
+      <p class="muted small calc-key"><span class="calc-tag"></span>marks what this dashboard works out itself. Everything else is Garmin's.</p>
+    </div>
+    <div class="sync-box">
+      <button type="button" id="sync-btn" disabled>Sync now</button>
+      <p class="muted small" id="sync-status" aria-live="polite">Loading…</p>
+      <p class="small guide-link"><a href="guide.html"><span class="wide-only">How it works</span><span class="phone-only" aria-hidden="true">Guide</span></a></p>
+    </div>
+  </header>
+  <nav class="tabs" aria-label="Pages">
+    <!-- Wide screens show the names in a row; phones show icons and short names in a bar at the bottom (css/phone.css) -->
+    <a href="#overview" data-tab="overview"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg><span class="tab-name">Overview</span></a>
+    <a href="#running" data-tab="running"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7"/><path d="M12 13.5V9.5M9.5 3h5M12 3v3.5"/></svg><span class="tab-name">Running</span></a>
+    <a href="#cycling" data-tab="cycling"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-8h5l3 8M10 8l4 8M8.5 8H11M15 8l-1-2.5h-2"/></svg><span class="tab-name">Cycling</span></a>
+    <a href="#recovery" data-tab="recovery"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="tab-name">Recovery</span></a>
+    <a href="#raceplan" data-tab="raceplan"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4M6 5h11l-2.5 4L17 13H6"/></svg><span class="wide-only">Race plan</span><span class="phone-only" aria-hidden="true">Race</span></a>
+    <a href="#activities" data-tab="activities"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 6.5h11M8.5 12h11M8.5 17.5h11"/><circle cx="4.5" cy="6.5" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17.5" r="1"/></svg><span class="wide-only">Activities</span><span class="phone-only" aria-hidden="true">Log</span></a>
+    <a href="#ask" data-tab="ask"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 5.5h15V16h-8L7 20v-4H4.5z"/></svg><span class="tab-name">Ask</span></a>
+  </nav>
+  <main>
+    <div id="message" class="message" hidden role="status"></div>
+    <section id="empty" class="card" hidden>
+      <h2>No data yet</h2>
+      <p class="muted">Press <strong>Sync now</strong> to download your activities from Garmin. The first sync gets your whole
+        history, so it takes a while; pages fill in as it goes.</p>
+    </section>
+    <div id="view" class="view" hidden></div>
+  </main>
+</body>
+</html>
